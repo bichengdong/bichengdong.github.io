@@ -71,6 +71,7 @@ permalink: /en/cv/  # 英文页面需要设置永久链接
 
 ### 2. 更新论文统计与地图
 
+
 更新两个页面顶部的总篇数以及中、英文篇数，核对各语言分区的条目数和起始编号。研究时间线展示董必成担任第一或通讯作者（含共同第一和共同通讯）的英文论文，以站点表示论文，以换乘线表示交叉主题。在植物入侵的控制实验与野外调查专题下，将野外调查的论文 ID 记入 `field_ids`。运行 `python scripts/render_publication_map.py` 可重新生成时间线的 PNG。运行 `python scripts/render_publication_map.py --html research-map.html` 可导出独立的交互预览。
 
 ### 3. 修改 CV 信息

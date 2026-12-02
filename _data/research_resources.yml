@@ -11,6 +11,13 @@
       doi: "10.1111/1365-2745.70068"
       journal: "Journal of Ecology"
       year: 2025
+      figure:
+        file: "global-invasive-plant-diversity.png"
+        width: 2686
+        height: 1204
+        alt:
+          zh: "世界地图以双变量色阶同时表示各国入侵植物的物种丰富度和系统发育多样性。"
+          en: "World map using a bivariate colour scale to show invasive plant species richness and phylogenetic diversity by country."
 
 - id: invasion-china
   title: {zh: "中国外来植物的归化与入侵", en: "Plant naturalization and invasion in China"}
@@ -36,6 +43,13 @@
       doi: "10.1111/1365-2664.14873"
       journal: "Journal of Applied Ecology"
       year: 2025
+      figure:
+        file: "cultivated-plant-invasion-risk.png"
+        width: 1239
+        height: 478
+        alt:
+          zh: "随机森林以环境生态位、物种性状和繁殖体压力为输入，比较单个预测变量和三类因子的重要性。"
+          en: "Random forests rank individual predictors and three groups of predictors by importance: environmental niches, species traits, and propagule pressure."
     - title: {zh: "中国植物园的栽培偏好与外来植物归化", en: "Cultivation in Chinese botanical gardens and plant naturalization"}
       description:
         zh: "中国植物园引种栽培的 13,718 个植物分类单元及其省级栽培与归化记录。"

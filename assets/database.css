@@ -62,6 +62,20 @@
   text-decoration-color: #99a7aa;
 }
 .resource-links a:hover { text-decoration-color: currentColor; }
+.resource-figure {
+  margin: .8rem 0 0;
+}
+.resource-figure > a { display: block; }
+.resource-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.resource-figure figcaption {
+  margin-top: .35rem;
+  color: var(--academic-muted);
+  font-size: .85rem;
+}
 @media (max-width: 680px) {
   .resource-group {
     display: block;

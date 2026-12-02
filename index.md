@@ -7,7 +7,7 @@ title: 关于我
 # 关于我
 {: .profile-heading}
 
-<link rel="stylesheet" href="{{ '/assets/profile.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/profile.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 <div class="profile-story" lang="zh" markdown="1">
 {% include profile-portrait.html %}
