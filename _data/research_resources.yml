@@ -1,0 +1,63 @@
+- id: global
+  title: {zh: "全球植物分布与多样性", en: "Global plant distributions and diversity"}
+  entries:
+    - title: {zh: "全球入侵植物的分类与系统发育多样性", en: "Global taxonomic and phylogenetic diversity of invasive plants"}
+      description:
+        zh: "以国家为单位整合入侵植物物种丰富度、系统发育多样性、气候和贸易指标。对应论文分析了 152 个国家。"
+        en: "Country-level data on invasive plant richness, phylogenetic diversity, climate, and trade. The published analysis covers 152 countries."
+      github: "bichengdong/global_invasive_plant_diversity"
+      data_path: "tree/main/data_updated"
+      dryad: "10.5061/dryad.h18931zxz"
+      doi: "10.1111/1365-2745.70068"
+      journal: "Journal of Ecology"
+      year: 2025
+
+- id: invasion-china
+  title: {zh: "中国外来植物的归化与入侵", en: "Plant naturalization and invasion in China"}
+  entries:
+    - title: {zh: "中国栽培外来植物的 CSR 策略与入侵阶段", en: "CSR strategies across invasion stages in China"}
+      description:
+        zh: "683 种栽培外来植物的竞争、胁迫耐受和杂草策略得分、经济用途与最短居留时间，可用于比较不同气候区的归化和入侵过程。"
+        en: "CSR strategy scores, economic uses, and minimum residence times for 683 cultivated alien plants, with data and models for comparing naturalization and invasion across climatic zones."
+      github: "appledbc/csr_invasion_china"
+      dryad: "10.5061/dryad.280gb5n68"
+      zenodo: "10.5281/zenodo.23790505"
+      zenodo_software: true
+      doi: "10.1002/ecog.08763"
+      journal: "Ecography"
+      year: 2026
+    - title: {zh: "中国归化栽培植物的入侵风险预测", en: "Predicting invasion risk among naturalized cultivated plants in China"}
+      description:
+        zh: "物种数据表记录中国归化栽培植物的入侵状态、繁殖体压力、生态位和性状。配套 R 脚本用于随机森林分析。"
+        en: "Species-level data on invasion status, propagule pressure, ecological niches, and traits of naturalized cultivated plants in China, with R scripts for the random forest analysis."
+      dryad: "10.5061/dryad.2ngf1vj08"
+      zenodo: "10.5281/zenodo.14530144"
+      zenodo_software: true
+      doi: "10.1111/1365-2664.14873"
+      journal: "Journal of Applied Ecology"
+      year: 2025
+    - title: {zh: "中国植物园的栽培偏好与外来植物归化", en: "Cultivation in Chinese botanical gardens and plant naturalization"}
+      description:
+        zh: "中国植物园引种栽培的 13,718 个植物分类单元及其省级栽培与归化记录。"
+        en: "A checklist of 13,718 plant taxa introduced to Chinese botanical gardens, with provincial cultivation and naturalization records."
+      github: "bichengdong/cultivated_introduced_plants_in_China"
+      dryad: "10.5061/dryad.k6djh9wd3"
+      zenodo: "10.5281/zenodo.8427748"
+      zenodo_software: true
+      doi: "10.1111/ddi.13788"
+      journal: "Diversity and Distributions"
+      year: 2024
+
+- id: trade
+  title: {zh: "园艺贸易与传播途径", en: "Horticultural trade and introduction pathways"}
+  entries:
+    - title: {zh: "中国外来栽培植物的网络交易", en: "Online trade in cultivated alien plants in China"}
+      description:
+        zh: "13,718 个外来栽培植物分类单元的网售调查，记录是否在售、销售苗圃数及商品类型，并提供 R 分析代码。"
+        en: "Survey of 13,718 cultivated alien plant taxa, recording online availability, the number of nurseries offering each taxon, and the products sold. R analysis scripts are included."
+      github: "bichengdong/alien_plants_online"
+      data_path: "tree/main/Data"
+      zenodo: "10.5281/zenodo.7451903"
+      doi: "10.1002/eap.2811"
+      journal: "Ecological Applications"
+      year: 2024

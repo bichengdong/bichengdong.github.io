@@ -1,0 +1,32 @@
+.profile-story {
+  display: flow-root;
+  margin: 0;
+  color: var(--academic-ink);
+  font: 400 clamp(1.06rem, 1.5vw, 1.16rem)/1.7 var(--academic-display-font);
+}
+.profile-story:lang(zh) { line-height: 1.85; }
+.profile-story p { margin: 0; }
+.profile-portrait {
+  float: right;
+  width: clamp(9rem, 18vw, 12rem);
+  margin: 0 0 .8rem clamp(1.25rem, 3vw, 2rem);
+}
+.profile-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 50%;
+}
+.profile-story a {
+  color: var(--academic-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .17em;
+}
+.profile-story a:hover { color: var(--academic-ink); }
+@media (max-width: 680px) {
+  .profile-portrait { float: none; width: 9rem; margin: 0 auto 1.1rem; }
+}

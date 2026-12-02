@@ -13,18 +13,20 @@ bichengdong.github.io/
 │   ├── cv.md
 │   ├── publications.md
 │   └── teaching.md
+├── photo.jpg                # 中英文首页的圆形照片
 ├── assets/images/           # 图片资源
-│   ├── front_image.png      # 首页头像
-│   ├── publications-wordcloud.jpg
+│   ├── publication-map.png
 │   ├── google-scholar.png
 │   └── researchgate.png
 ├── _includes/               # 页面组件
 │   ├── header.html          # 导航栏
 │   ├── footer.html          # 页脚
 │   └── language-switcher.html
-├── css/main.scss            # 样式文件
+├── assets/main.scss         # 全站样式
 └── _config.yml              # 网站配置
 ```
+
+Zotero 文献导出和其他仅供本机使用的资料放在 `_local/`。Git 和 Jekyll 都会忽略这个目录。
 
 ---
 
@@ -49,50 +51,48 @@ permalink: /en/cv/  # 英文页面需要设置永久链接
 
 ### 1. 添加新论文
 
-编辑 `publications.md`（中文）和 `en/publications.md`（英文），在相应年份下添加：
+同时编辑 `publications.md` 和 `en/publications.md`。按论文发表语言选“中文论文”或“英文论文”，将条目放入相应年份的 `<ol reversed="reversed" start="…">`。每个语言分区独立编号，最新一篇的编号等于该分区总篇数，随后逐篇递减。补录旧文时，同步调整受影响年份的 `start`。
+
+以 2017 年的一篇英文论文为例。
 
 ```html
-<div class="pub-entry"><strong>Dong, B.-C.</strong>, 其他作者... (年份). 论文标题. <strong>期刊名</strong>, 卷号, 页码. <a href="https://doi.org/xxx" target="_blank">DOI: xxx</a></div>
+<li class="pub-entry" id="pub-10-1111-1442-1984-12141" data-language="en" data-year="2017">
+  Liu, L. &amp; <strong>Dong, B.-C.</strong><sup>*</sup> (2017).
+  <span class="pub-title">Effects of soil heterogeneity and clonal integration on <em>Alternanthera philoxeroides</em> populations with a radial ramet aggregation</span>.
+  <em>Plant Species Biology</em>, 32(3), 189–199.
+  <a href="https://doi.org/10.1111/1442-1984.12141" target="_blank" rel="noopener">DOI: 10.1111/1442-1984.12141</a>
+</li>
 ```
 
-**格式说明：**
+- 同一论文在两页使用相同且稳定的 `id`。沿用 `pub-` 加 DOI 的格式，将 DOI 转为小写，标点替换为连字符。无 DOI 时用期刊、年份和题名关键词组成唯一标识。
+- `data-language` 填论文语言（`zh` 或 `en`），`data-year` 填条目所列年份。用 `.pub-title` 包住题名。英文页的中文论文将中文原题和英文译题一并包入。
+- 董必成为第一、共同第一或通讯作者时加粗姓名。用 `<sup>†</sup>` 标记共同第一作者，用 `<sup>*</sup>` 标记董必成的通讯作者身份。
+- 在 `_data/publication_topics.yml` 中按“研究方向 → 子主题”维护专题图。将符合主题的论文 `id` 加入一个子主题的 `ids` 列表。如同时研究另一子主题，可将该 `id` 加入后者的 `related_ids`。符合时间线署名和语言条件的待归类论文，暂列在与 `Clonal plant ecology` 和 `Plant invasions` 并列的 `others` 大类中。将论文分配给子主题后，站点会自动移至该主题。
 
-- `<strong>Dong, B.-C.</strong>` — 第一作者加粗
-- `<strong>Dong, B.-C.*</strong>` — 通讯作者加粗并标 `*`
-- `<em>物种名</em>` — 物种名斜体
+### 2. 更新论文统计与地图
 
-### 2. 更新论文统计
-
-修改页面顶部的统计文字：
-
-```html
-<p style="font-size: 0.95em; color: #555;">共发表SCI论文23篇（第一作者15篇，通讯作者8篇）。</p>
-```
+更新两个页面顶部的总篇数以及中、英文篇数，核对各语言分区的条目数和起始编号。研究时间线展示董必成担任第一或通讯作者（含共同第一和共同通讯）的英文论文，以站点表示论文，以换乘线表示交叉主题。在植物入侵的控制实验与野外调查专题下，将野外调查的论文 ID 记入 `field_ids`。运行 `python scripts/render_publication_map.py` 可重新生成时间线的 PNG。运行 `python scripts/render_publication_map.py --html research-map.html` 可导出独立的交互预览。
 
 ### 3. 修改 CV 信息
 
-编辑 `cv.md` 和 `en/cv.md`，使用 Markdown 表格格式：
+在 `cv.md` 和 `en/cv.md` 顶部修改姓名、职务和单位。在正文的教育或工作经历中，依照已有记录添加日期、学位或职务及单位。
 
 ```markdown
-| 时间 | 职位 | 单位 |
-|------|------|------|
-| 2020 – 至今 | 副教授 | 北京林业大学 |
+2020 – 至今
+: **副教授**<br>北京林业大学
 ```
 
 ### 4. 更换头像
 
-将新图片放入 `assets/images/`，然后修改 `index.md` 和 `en/index.md` 中的图片路径：
-
-```html
-<img src="/assets/images/新图片名.jpg" alt="Bi-Cheng Dong" />
-```
+两种语言的首页共用根目录中的 `photo.jpg`。更换照片时可沿用这个文件名，并在 `_includes/profile-portrait.html` 中更新照片描述和原图尺寸。
 
 ### 5. 添加学术兼职
 
 在 CV 页面的学术兼职部分添加：
 
 ```markdown
-- *期刊名* 职位（年份范围）
+2023–至今
+: **青年编委**<br><i>期刊名</i>
 ```
 
 ---
@@ -142,7 +142,7 @@ bundle exec jekyll serve
 
 ## 联系方式修改
 
-如需修改邮箱、电话等，编辑 `cv.md` 和 `en/cv.md` 中的联系方式表格。
+中英文简历共用 `_config.yml` 中的 `email`。电话及拨号链接位于 `_layouts/cv.html`。两种语言的邮寄地址分别在 `cv.md` 和 `en/cv.md` 的 `address` 字段中维护。
 
 ---
 

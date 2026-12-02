@@ -1,0 +1,33 @@
+{% assign lang = page.lang %}
+{% if lang == 'en' %}{% assign publications_path = '/en/publications/' %}{% else %}{% assign publications_path = '/publications/' %}{% endif %}
+<link rel="stylesheet" href="{{ '/assets/database.css' | relative_url }}">
+<div class="research-directory" lang="{{ lang }}">
+  {% for group in site.data.research_resources %}
+  <section class="resource-group" aria-labelledby="{{ group.id }}">
+    <h2 id="{{ group.id }}">{{ group.title[lang] | escape }}</h2>
+    <ul class="resource-list">
+      {% for item in group.entries %}
+      {% if item.doi %}{% assign paper_id = item.doi | slugify | prepend: 'pub-' %}{% endif %}
+      <li{% if item.doi %} id="{{ paper_id }}"{% endif %}>
+        <h3>{{ item.title[lang] | escape }}</h3>
+        <p>{{ item.description[lang] | escape }}</p>
+        <ul class="resource-links">
+          {% if item.github %}
+          <li><a href="https://github.com/{{ item.github }}">GitHub</a></li>
+          {% endif %}
+          {% if item.dryad %}
+          <li><a href="https://doi.org/{{ item.dryad }}">Dryad</a></li>
+          {% endif %}
+          {% if item.zenodo %}
+          <li><a href="https://doi.org/{{ item.zenodo }}">Zenodo</a></li>
+          {% endif %}
+          {% if item.doi %}
+          <li><a href="{{ publications_path | relative_url }}#{{ paper_id }}">Publication</a></li>
+          {% endif %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

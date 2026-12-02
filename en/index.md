@@ -5,14 +5,13 @@ title: Bi-Cheng Dong
 permalink: /en/
 ---
 
-<div class="profile-section">
-  <div class="profile-photo-wrap">
-    <img src="/assets/images/front_image.png" alt="Bi-Cheng Dong" />
-  </div>
-  <div class="profile-text">
-    <p>
-      I am <strong>Bi-Cheng Dong</strong>, Associate Professor at the School of Ecology and Nature Conservation, Beijing Forestry University.
-      My research focuses on <strong>invasion ecology</strong>, with an emphasis on understanding the mechanisms of plant invasion and naturalization at global and regional scales. My research directions include: (1) Macroecology & Invasion Risk Assessment — Using global and regional plant diversity databases combined with statistical modeling to elucidate naturalization and invasion pathways of ornamental plants in China. (2) Clonal Plant Ecology & Invasion Mechanisms — Employing clonal plants as a model system, integrating field surveys with greenhouse experiments to investigate clonal integration and herbivore regulation in invasive plants.
-    </p>
-  </div>
+# Bi-Cheng Dong
+{: .profile-name}
+
+<link rel="stylesheet" href="{{ '/assets/profile.css' | relative_url }}">
+
+<div class="profile-story" lang="en" markdown="1">
+{% include profile-portrait.html %}
+
+Hi, I’m Bi-Cheng Dong. I work in the School of Ecology and Nature Conservation at Beijing Forestry University. The main courses I teach are Biostatistics and Invasion Ecology, both for undergraduates. Alongside teaching, I devote much of my time and energy to studying plant invasions. From 2009 to 2019, my research focused on the mechanisms that enable alien plants to invade. Using alligator weed (*Alternanthera philoxeroides*) as a model species, I studied how alien plants adjust their life-history strategies in response to biotic and abiotic stress and how epigenetic mechanisms contribute to those responses. Since 2019, my work has expanded into macroecology. I use global and regional datasets to study patterns of naturalization and invasion in horticultural plants. I examine how climate change, human activities, species’ evolutionary relationships and functional traits interact to shape these patterns, and use the findings to assess invasion risk.
 </div>

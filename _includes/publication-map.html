@@ -1,0 +1,22 @@
+{% assign map_lang = page.lang | default: 'zh' %}
+{% assign map_version = 'timeline-7' %}
+<link rel="stylesheet" href="{{ '/assets/publication-map.css' | relative_url }}?v={{ map_version }}">
+<section id="publication-map" class="pm" data-lang="{{ map_lang }}" aria-labelledby="research-timeline">
+  <div class="pm-header">
+    <h2 id="research-timeline">{% if map_lang == 'en' %}Research timeline{% else %}研究时间线{% endif %}</h2>
+  </div>
+  <div id="pm-plot" class="pm-plot" data-pub-plot role="region" aria-labelledby="research-timeline" tabindex="0">
+    <img data-pub-fallback width="1080" height="430" src="{{ '/assets/images/publication-map.png' | relative_url }}?v={{ map_version }}" alt="{% if map_lang == 'en' %}Timeline of English publications with Bi-Cheng Dong as first or corresponding author, grouped by research topic{% else %}董必成担任第一或通讯作者的英文论文时间线，按研究主题排列{% endif %}">
+  </div>
+  <div class="pm-tip" data-pub-tip aria-hidden="true" hidden></div>
+  <section class="pm-topic-panel" id="pm-topic-panel" data-pub-panel aria-labelledby="pm-panel-title" hidden>
+    <div class="pm-panel-head">
+      <h3 id="pm-panel-title" data-pub-panel-title tabindex="-1"></h3>
+      <button type="button" data-pub-panel-close>{% if map_lang == 'en' %}Close{% else %}收起{% endif %}</button>
+    </div>
+    <ul data-pub-panel-list></ul>
+  </section>
+  <script type="application/json">{{ site.data.publication_topics | jsonify }}</script>
+</section>
+<script src="{{ '/assets/publication-timeline.js' | relative_url }}?v={{ map_version }}" defer></script>
+<script src="{{ '/assets/publication-map.js' | relative_url }}?v={{ map_version }}" defer></script>

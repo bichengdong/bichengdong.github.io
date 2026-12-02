@@ -1,0 +1,110 @@
+- key: clonal
+  en: Clonal plant ecology
+  zh: 克隆植物生态学
+  topics:
+    - key: integration
+      en: Clonal integration and regeneration
+      zh: 克隆整合与再生
+      color: "#46677b"
+      ids:
+        - pub-10-1016-j-flora-2023-152420
+        - pub-10-1007-s11104-022-05475-5
+        - pub-10-1093-jpe-rtab098
+        - pub-10-1093-jpe-rtx061
+        - pub-10-1016-j-flora-2018-08-004
+        - pub-10-1016-j-scitotenv-2017-03-172
+        - pub-10-1111-1442-1984-12141
+        - pub-10-1016-j-aquabot-2015-09-005
+        - pub-10-1007-s00442-015-3338-y
+        - pub-10-1111-plb-12170
+        - pub-10-1007-s10530-011-0141-5
+        - pub-10-1371-journal-pone-0023942
+        - pub-10-1007-s10682-010-9390-5
+        - pub-10-1371-journal-pone-0013631
+        - pub-10-5846-stxb201810102193
+        - pub-10-13287-j-1001-9332-2014-0151
+      related_ids:
+        - pub-10-1093-jpe-rtz004
+        - pub-10-1093-jpe-rty057
+        - pub-10-1111-nph-14820
+        - pub-10-1038-srep05507
+        - pub-10-5846-stxb201811172492
+    - key: plasticity
+      en: Plasticity and biotic interactions
+      zh: 表型可塑性与生物相互作用
+      color: "#73663b"
+      ids:
+        - pub-10-1093-jpe-rtab116
+        - pub-10-1093-jpe-rtz004
+        - pub-10-1093-jpe-rty057
+        - pub-10-1016-j-envexpbot-2018-08-015
+        - pub-10-1111-jeb-13281
+        - pub-10-1007-s11104-017-3476-6
+        - pub-10-1093-jpe-rtu003
+        - pub-10-1371-journal-pone-0078221
+        - pub-10-1371-journal-pone-0069836
+        - pub-10-1371-journal-pone-0068557
+        - pub-10-1111-j-1442-1984-2011-00346-x
+        - pub-10-1093-aob-mcr314
+        - pub-10-5846-stxb201505060938
+      related_ids:
+        - pub-10-1111-plb-70193
+        - pub-10-1186-s13717-024-00560-2
+        - pub-10-1016-j-flora-2019-05-011
+        - pub-10-1016-j-scitotenv-2018-12-099
+        - pub-10-1093-jpe-rtw052
+        - pub-10-1111-1442-1984-12141
+    - key: parental
+      en: Parental effects and epigenetics
+      zh: 亲代效应与表观遗传
+      color: "#79576b"
+      ids:
+        - pub-10-1111-1365-2745-70381
+        - pub-10-1111-plb-70193
+        - pub-10-3390-plants12051180
+        - pub-10-3389-fpls-2022-1126610
+        - pub-10-3389-fpls-2022-872065
+        - pub-10-1093-jpe-rtz043
+        - pub-10-1016-j-ppees-2019-125498
+        - pub-10-1111-plb-13001
+        - pub-10-3389-fpls-2019-00622
+        - pub-10-3389-fpls-2018-01824
+        - pub-10-1007-s10530-018-1801-5
+        - pub-10-1016-j-scitotenv-2017-06-141
+
+- key: invasions
+  en: Plant invasions
+  zh: 植物入侵
+  topics:
+    - key: macroecology
+      en: Macroecology
+      zh: 宏观生态学
+      color: "#985d46"
+      ids:
+        - pub-10-1002-ecog-08763
+        - pub-10-1111-1365-2745-70068
+        - pub-10-1111-1365-2664-14873
+        - pub-10-1111-ddi-13788
+        - pub-10-1002-eap-2811
+    - key: invasion-studies
+      en: Controlled experiments and field surveys
+      zh: 控制实验与野外调查
+      color: "#3b716a"
+      ids:
+        - pub-10-3390-d18070411
+        - pub-10-1016-j-scitotenv-2024-176230
+        - pub-10-1186-s13717-024-00560-2
+        - pub-10-1111-plb-13101
+        - pub-10-1111-wre-12373
+        - pub-10-1016-j-flora-2019-05-011
+        - pub-10-1016-j-scitotenv-2018-12-099
+        - pub-10-5846-stxb201811172492
+        - pub-10-1111-nph-14820
+        - pub-10-1093-jpe-rtw052
+        - pub-10-1038-srep39468
+        - pub-10-1038-srep05507
+      related_ids:
+        - pub-10-1007-s10530-011-0141-5
+      field_ids:
+        - pub-10-3390-d18070411
+        - pub-10-1016-j-scitotenv-2024-176230

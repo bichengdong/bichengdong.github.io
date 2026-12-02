@@ -1,0 +1,23 @@
+# Local research materials and Zotero exports
+/_local/
+/Exported Items/
+
+# Jekyll builds and local dependencies
+/_site/
+/.bundle/
+/.jekyll-cache/
+/.jekyll-metadata
+/.sass-cache/
+/vendor/bundle/
+/vendor/cache/
+/node_modules/
+
+# Standalone map preview and Python bytecode
+/research-map.html
+__pycache__/
+*.pyc
+
+# Desktop metadata
+.DS_Store
+Thumbs.db
+desktop.ini

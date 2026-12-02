@@ -1,0 +1,29 @@
+---
+layout: page
+---
+<link rel="stylesheet" href="{{ '/assets/cv.css' | relative_url }}">
+<div class="cv-document" lang="{{ page.lang }}">
+  <header class="cv-masthead">
+    <div class="cv-identity">
+      <h2 id="{{ page.name_anchor }}">{{ page.person }}</h2>
+      <p class="cv-role">{{ page.position }}</p>
+      <p class="cv-affiliation">{{ page.affiliation }}</p>
+    </div>
+    <section class="cv-contact">
+      {% if page.lang == 'en' %}
+        <h2 id="contact">Contact</h2>
+      {% else %}
+        <h2 id="联系方式">联系方式</h2>
+      {% endif %}
+      <dl>
+        <dt>{% if page.lang == 'en' %}Email{% else %}邮箱{% endif %}</dt>
+        <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+        <dt>{% if page.lang == 'en' %}Phone{% else %}电话{% endif %}</dt>
+        <dd><a href="tel:+861062336683">+86 (0)10 62336683</a></dd>
+        <dt>{% if page.lang == 'en' %}Address{% else %}地址{% endif %}</dt>
+        <dd>{{ page.address }}</dd>
+      </dl>
+    </section>
+  </header>
+  {{ content }}
+</div>

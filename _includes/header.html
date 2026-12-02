@@ -1,36 +1,27 @@
-<header class="site-header">
-  <div class="wrapper" style="display:flex; justify-content:space-between; align-items:center;">
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}" style="display:flex; align-items:center; gap:8px;">
-      <svg height="28" viewBox="0 0 16 16" width="28" style="fill:#24292e;" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-      </svg>
-      <span style="font-size:15px; font-weight:600; color:#24292e;">bichengdong</span>
-    </a>
-    <div style="display:flex; align-items:center; gap: 8px;">
-      <nav class="site-nav">
-        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-        <label for="nav-trigger">
-          <span class="menu-icon">
-            <svg viewBox="0 0 18 15" width="18px" height="15px">
-              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,12.031,18,12.696,18,13.516L18,13.516z" fill="#424242"/>
-            </svg>
-          </span>
-        </label>
-        <div class="trigger">
-          {% if page.lang == 'en' %}
-            <a class="page-link" href="/en/">Home</a>
-            <a class="page-link" href="/en/publications/">Publications</a>
-            <a class="page-link" href="/en/teaching/">Teaching</a>
-            <a class="page-link" href="/en/cv/">CV</a>
-          {% else %}
-            <a class="page-link" href="/">首页</a>
-            <a class="page-link" href="/publications/">论文</a>
-            <a class="page-link" href="/teaching/">教学</a>
-            <a class="page-link" href="/cv/">简历</a>
-          {% endif %}
-        </div>
-      </nav>
-      {% include language-switcher.html %}
-    </div>
+{% assign page_path = page.url | replace: '/index.html', '/' %}
+{% if page.lang == 'en' %}
+  {% assign home_path = '/en/' %}
+  {% assign display_name = 'Bi-Cheng Dong' %}
+  {% assign home_label = 'About' %}
+  {% assign nav_label = 'Main navigation' %}
+{% else %}
+  {% assign home_path = '/' %}
+  {% assign display_name = '董必成' %}
+  {% assign home_label = '首页' %}
+  {% assign nav_label = '主导航' %}
+{% endif %}
+<header class="academic-header">
+  <div class="wrapper header-inner">
+    <a class="site-name" rel="author" href="{{ home_path | relative_url }}">{{ display_name }}</a>
+    <nav class="academic-nav" aria-label="{{ nav_label }}">
+      <a href="{{ home_path | relative_url }}"{% if page_path == home_path %} aria-current="page"{% endif %}>{{ home_label }}</a>
+      {% assign sections = 'publications,database,teaching,cv' | split: ',' %}
+      {% for section in sections %}
+        {% assign path = home_path | append: section | append: '/' %}
+        {% assign section_page = site.pages | where: 'url', path | first %}
+        <a href="{{ path | relative_url }}"{% if page_path == path %} aria-current="page"{% endif %}>{{ section_page.nav_title | default: section_page.title | escape }}</a>
+      {% endfor %}
+    </nav>
+    {% include language-switcher.html %}
   </div>
 </header>
