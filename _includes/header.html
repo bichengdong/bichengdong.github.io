@@ -15,7 +15,7 @@
     {% for section in sections %}
       {% assign path = home_path | append: section | append: '/' %}
       {% assign section_page = site.pages | where: 'url', path | first %}
-      <a href="{{ path | relative_url }}"{% if page_path == path %} aria-current="page"{% endif %}>{{ section_page.nav_title | default: section_page.title | escape }}</a>
+        <a href="{{ path | relative_url }}{% if section == 'database' %}?v={{ site.time | date: '%s' }}{% endif %}"{% if page_path == path %} aria-current="page"{% endif %}>{{ section_page.nav_title | default: section_page.title | escape }}</a>
     {% endfor %}
     {% include language-switcher.html %}
   </nav>

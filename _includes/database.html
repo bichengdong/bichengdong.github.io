@@ -29,7 +29,7 @@
         {% if item.figure %}
         {% assign figure_path = item.figure.file | prepend: '/assets/images/database/' | relative_url | append: '?v=' | append: asset_revision %}
         <figure class="resource-figure">
-          <a href="{{ figure_path }}"><img src="{{ figure_path }}" width="{{ item.figure.width }}" height="{{ item.figure.height }}" loading="lazy" decoding="async" alt="{{ item.figure.alt[lang] | escape }}"></a>
+          <a href="{{ figure_path }}"><img src="{{ figure_path }}" width="{{ item.figure.width }}" height="{{ item.figure.height }}" decoding="async" alt="{{ item.figure.alt[lang] | escape }}"></a>
           {% if item.figure.caption[lang] %}<figcaption>{{ item.figure.caption[lang] | escape }}</figcaption>{% endif %}
         </figure>
         {% endif %}
