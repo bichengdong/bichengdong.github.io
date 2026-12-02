@@ -1,12 +1,12 @@
 ---
 layout: default
 lang: en
-title: Bi-Cheng Dong
+title: About
 permalink: /en/
 ---
 
-# Bi-Cheng Dong
-{: .profile-name}
+# About
+{: .profile-heading}
 
 <link rel="stylesheet" href="{{ '/assets/profile.css' | relative_url }}">
 

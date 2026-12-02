@@ -1,27 +1,22 @@
 {% assign page_path = page.url | replace: '/index.html', '/' %}
 {% if page.lang == 'en' %}
   {% assign home_path = '/en/' %}
-  {% assign display_name = 'Bi-Cheng Dong' %}
   {% assign home_label = 'About' %}
   {% assign nav_label = 'Main navigation' %}
 {% else %}
   {% assign home_path = '/' %}
-  {% assign display_name = '董必成' %}
   {% assign home_label = '首页' %}
   {% assign nav_label = '主导航' %}
 {% endif %}
 <header class="academic-header">
-  <div class="wrapper header-inner">
-    <a class="site-name" rel="author" href="{{ home_path | relative_url }}">{{ display_name }}</a>
-    <nav class="academic-nav" aria-label="{{ nav_label }}">
-      <a href="{{ home_path | relative_url }}"{% if page_path == home_path %} aria-current="page"{% endif %}>{{ home_label }}</a>
-      {% assign sections = 'publications,database,teaching,cv' | split: ',' %}
-      {% for section in sections %}
-        {% assign path = home_path | append: section | append: '/' %}
-        {% assign section_page = site.pages | where: 'url', path | first %}
-        <a href="{{ path | relative_url }}"{% if page_path == path %} aria-current="page"{% endif %}>{{ section_page.nav_title | default: section_page.title | escape }}</a>
-      {% endfor %}
-    </nav>
+  <nav class="wrapper academic-nav" aria-label="{{ nav_label }}">
+    <a href="{{ home_path | relative_url }}"{% if page_path == home_path %} aria-current="page"{% endif %}>{{ home_label }}</a>
+    {% assign sections = 'publications,database,teaching,cv' | split: ',' %}
+    {% for section in sections %}
+      {% assign path = home_path | append: section | append: '/' %}
+      {% assign section_page = site.pages | where: 'url', path | first %}
+      <a href="{{ path | relative_url }}"{% if page_path == path %} aria-current="page"{% endif %}>{{ section_page.nav_title | default: section_page.title | escape }}</a>
+    {% endfor %}
     {% include language-switcher.html %}
-  </div>
+  </nav>
 </header>

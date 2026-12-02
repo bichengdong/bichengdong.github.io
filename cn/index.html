@@ -1,0 +1,17 @@
+---
+layout: null
+permalink: /cn/
+---
+{% assign release = site.time | date: '%s' %}
+{% assign home = '/' | relative_url | append: '?v=' | append: release %}
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="{{ '/' | absolute_url }}">
+    <meta http-equiv="refresh" content="0; url={{ home }}">
+    <title>中文首页</title>
+  </head>
+  <body><a href="{{ home }}">前往中文首页</a></body>
+</html>

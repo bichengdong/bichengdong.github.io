@@ -1,11 +1,11 @@
 ---
 layout: default
 lang: zh
-title: Bi-Cheng Dong
+title: 关于我
 ---
 
-# 董必成
-{: .profile-name}
+# 关于我
+{: .profile-heading}
 
 <link rel="stylesheet" href="{{ '/assets/profile.css' | relative_url }}">
 

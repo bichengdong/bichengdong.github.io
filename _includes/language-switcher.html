@@ -1,6 +1,6 @@
 {% assign current_path = page.url | replace: '/index.html', '/' %}
 {% if page.lang == 'en' %}
-  <a class="language-switcher" lang="zh" hreflang="zh" href="{{ current_path | remove_first: '/en' | relative_url }}">中文</a>
+  <a class="language-switcher" lang="zh" hreflang="zh" href="{{ current_path | remove_first: '/en' | relative_url }}?v={{ site.time | date: '%s' }}">中文</a>
 {% elsif page.lang == 'zh' %}
-  <a class="language-switcher" lang="en" hreflang="en" href="{{ current_path | prepend: '/en' | relative_url }}">English</a>
+  <a class="language-switcher" lang="en" hreflang="en" href="{{ current_path | prepend: '/en' | relative_url }}?v={{ site.time | date: '%s' }}">English</a>
 {% endif %}
