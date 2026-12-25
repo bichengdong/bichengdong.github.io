@@ -36,6 +36,8 @@ navigation:
     url: /publications/
   - title: Database | 数据库
     url: /database/
+  - title: Games | 游戏
+    url: /games/
   - title: CV
     url: /cv/
 

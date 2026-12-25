@@ -1,0 +1,417 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>生物统计奇妙对决 · 统计学家卡牌</title><style>*{box-sizing:border-box}
+:root{--paper:#fff8e7;--ink:#101121;--gold:#ffd74f;--font:"Microsoft YaHei","Noto Sans SC",sans-serif;--display:"Noto Sans SC","Microsoft YaHei",sans-serif}
+body{margin:0;font-family:var(--font);color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,h4,p{margin:0}
+.stage{position:relative;width:100%;aspect-ratio:63/88;overflow:hidden}
+.card{position:absolute;width:630px;height:880px;top:0;left:0;transform-origin:0 0;background:var(--paper);color:var(--ink);border:10px solid var(--ink);border-radius:32px;overflow:hidden;text-align:left;isolation:isolate;font-weight:500;line-height:1.4;letter-spacing:0;font-family:var(--font);font-size:27px}
+.card:after{content:"";inset:6px;border:2px solid #b89748;pointer-events:none;position:absolute;z-index:7;border-radius:17px}
+.portrait,.portrait:after,.portrait img{position:absolute;top:0;width:100%;height:507px;object-fit:cover;object-position:50% 0}
+.portrait:after{content:"";background:linear-gradient(transparent 64%,rgba(6,6,22,.38) 82%,#0b0c1b 100%);left:0}
+.index{position:absolute;left:12px;top:12px;width:69px;display:grid;justify-items:center;align-content:center;height:116px;color:#131120;border:4px solid var(--ink);background:var(--paper);border-radius:15px;line-height:.92;font-family:Georgia,"Times New Roman",serif;font-size:62px;z-index:6;box-shadow:3px 3px 0 #131123}
+.index span{font:50px/.9 "Segoe UI Symbol","Times New Roman",serif}
+.index.flip{top:auto;left:auto;bottom:15px;right:10px;transform:rotate(180deg) scale(.91);box-shadow:none;border:0;background:none}
+.red{color:#cb162c}
+.book{position:absolute;right:18px;top:18px;background:#101121f7;color:white;display:flex;flex-direction:column;align-items:center;max-width:75px;border:2px solid #ffdb7b;box-shadow:4px 4px #111322;padding:4px 6px 12px}
+.book b{font:bold 25px/1.3 'Arial Narrow',sans-serif;font-stretch:condensed;color:#ffdd76;border-bottom:2px solid #ffdd76;margin-bottom:8px}
+.book span{writing-mode:vertical-rl;letter-spacing:3px;font:bold 24px/1.25 STZhongsong,SimSun,serif}
+.hero{position:absolute;left:24px;top:374px;color:white;transform:rotate(-3deg);text-shadow:3px 4px var(--ink);display:flex;align-items:flex-end;width:550px;gap:16px}
+.hero h1{font:900 68px/1.25 var(--display);letter-spacing:1px;transform:skew(-9deg);-webkit-text-stroke:11px var(--ink);paint-order:stroke fill;white-space:nowrap;filter:drop-shadow(4px 4px 0 var(--tone))}
+.hero span{font:bold italic 24px/1.03 'Arial Narrow',Arial,sans-serif;max-width:217px;margin-bottom:11px;text-transform:uppercase;color:#ffdf7e;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;text-wrap:balance}
+.hero.long span{max-width:126px;font-size:23px}
+.hero.long h1{font-size:64px}
+.book span{font-family:STZhongsong,'Microsoft YaHei',sans-serif;letter-spacing:2px}
+.m3 sub{font-family:var(--font);font-size:56%}
+.skill{position:absolute;top:481px;height:85px;left:-8px;width:628px;background:var(--ink);transform:rotate(-2deg);color:white;display:flex;align-items:center;gap:15px;padding:8px 26px 9px 0;box-shadow:0 5px var(--tone)}
+.skill strong{background:var(--gold);color:var(--ink);display:block;transform:skew(-12deg);padding:10px 13px 10px 36px;flex-shrink:0;font:bold 31px/1.3 var(--display)}
+.skill b{font:900 42px/1.35 var(--display);width:100%;min-width:0;text-align:center;white-space:nowrap;letter-spacing:-.5px;transform:skew(-5deg)}
+.formula{width:100%;position:absolute;top:585px;height:118px;text-align:center;font:italic 47px/1.06 'Cambria Math',Cambria,"Times New Roman",serif;display:flex;align-items:center;justify-content:center}
+.formula .roman{font-style:normal}
+.formula sub,.formula sup{font-size:62%;line-height:0}
+.formula sub{font-style:normal;vertical-align:-.27em}
+.formula .bar{text-decoration:overline;text-decoration-thickness:2px}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;font-size:.84em;gap:0}
+.frac>span{padding:4px 9px 6px}
+.frac>span+span{border-top:3px solid;padding-top:8px}
+.rt{font-style:normal;letter-spacing:-.08em}
+.rt>span{font-style:italic;letter-spacing:0;border-top:2.5px solid;padding-right:4px}
+.m2{font-size:44px}.m2 .frac>span+span,.m7 .frac>span+span{padding-top:9px}
+.m2 .rt>span{font-size:.92em}.m5 em{display:inline-block;font: bold 25px/1.45 var(--font);color:var(--tone);margin-left:33px;text-align:left;vertical-align:middle}
+.summ{display:inline-grid;text-align:center;font-style:normal;font-size:53px;vertical-align:middle}
+.summ small{font:italic 24px/1.35 Cambria,var(--font)}
+.stats{position:absolute;left:31px;top:707px;right:75px}
+.stats div{display:flex;align-items:center;gap:13px;color:var(--tone);font:900 24px/1.4 var(--display);margin-bottom:5px}
+.stats i{flex:auto;height:5px;background:var(--tone)}
+.stats p{font-size:28px;line-height:1.48;white-space:nowrap;font-weight:600}
+.stats p+p{font-weight:500;font-size:26px}
+.back,.case,.manual{padding:0 35px}
+.card header{margin:0 -36px 24px;background:var(--tone);color:white;display:flex;align-items:center;justify-content:space-between;font:bold 29px/1.3 var(--font);height:102px;padding:10px 36px 0}
+.card header b{font:900 42px/1 Georgia,'Segoe UI Symbol',serif;color:var(--shine)}
+.card h2{font:900 47px/1.3 var(--display);white-space:nowrap;letter-spacing:-1px}
+.card h3{font:900 29px/1.2 var(--display);color:var(--tone);display:flex;align-items:center;gap:13px;margin-bottom:9px}
+.card h3:after{content:"";height:3px;background:currentColor;flex:auto}
+.card section{margin-top:23px}
+.card section p{font-size:26px;line-height:1.48}
+.work{background:var(--tone);color:white;padding:12px 18px 13px;margin-top:14px}
+.work b{font:700 26px/1.4 var(--font)}
+.work span{font:italic 23px/1.15 Georgia,serif;display:block;margin-top:5px}
+.card footer{display:flex;align-items:center;position:absolute;bottom:25px;left:35px;right:35px;gap:16px}
+.card footer b{background:var(--tone);color:white;font:bold 27px Georgia;padding:4px 9px}
+code{font:bold 24px Consolas,monospace;white-space:nowrap;width:100%;min-width:0}
+.case .flash{position:relative;height:208px;margin:-25px -36px 35px;background:radial-gradient(#f0ad2c 16%,transparent 19%) 0 0/15px 15px,#ffda56;overflow:hidden;border-bottom:8px solid;display:flex;align-items:center;padding-left:36px}
+.flash span{font:italic 280px/.85 Impact,serif;color:#fff7df;-webkit-text-stroke:7px var(--ink);position:absolute;right:37px;top:-14px;transform:rotate(10deg)}
+.flash h2{font-size:61px;position:relative;transform:skew(-7deg) rotate(-4deg);text-shadow:3px 4px #fff8dc}
+.story{font-size:31px;line-height:1.6}
+.ask,.remind{position:absolute;bottom:94px;background:var(--tone);color:white;left:33px;right:33px;padding:19px 22px;font:bold 30px/1.5 var(--font)}
+.sig{position:absolute;bottom:29px;left:15px;right:15px;text-align:center;color:var(--tone);font:700 26px/1.45 var(--font)}
+.answer h4{color:var(--tone);margin-bottom:12px}
+.answer .formula{position:relative;top:auto;margin:15px 0 25px;background:white;height:154px}
+.answer section p{font-size:30px;line-height:1.6}
+.answer .remind{font-size:26px}
+.manual h2{background:var(--gold);padding:14px 22px;transform:rotate(-2deg);margin:32px 0 40px}
+.manual p{font-size:30px;line-height:1.55;margin-top:24px}
+.manual p.list{font-weight:900;font-size:32px;margin-top:12px}
+.manual p.small{font-size:25px;margin-top:4px}
+.manual .sig{font:36px 'Segoe UI Symbol',serif}
+@page{size:A4;margin:0}
+.sheet{width:210mm;height:297mm;position:relative;display:grid;grid-template-columns:repeat(3,63mm);grid-template-rows:repeat(3,88mm);gap:3mm;align-content:center;justify-content:center;break-after:page}
+.sheet:last-child{break-after:auto}
+.sheet .stage{width:63mm;height:88mm}
+.sheet .card{zoom:.377952756;transform:none!important}
+.sheet{height:296.8mm;overflow:hidden;break-inside:avoid}
+.sheet .stage{break-inside:avoid}
+.sheet .stage:before{content:"";position:absolute;inset:-1mm;background:linear-gradient(#666,#666) left 1mm top 0/1px 100%,linear-gradient(#666,#666) right 1mm top 0/1px 100%,linear-gradient(#666,#666) left 0 top 1mm/100% 1px,linear-gradient(#666,#666) left 0 bottom 1mm/100% 1px;background-repeat:no-repeat;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,1mm 1mm,1mm calc(100% - 1mm),calc(100% - 1mm) calc(100% - 1mm),calc(100% - 1mm) 1mm,1mm 1mm)}
+.sheet>p{position:absolute;top:4.6mm;left:7.5mm;right:7.5mm;display:flex;justify-content:space-between;font:700 9pt var(--font)}
+.sheet>small{position:absolute;bottom:4.7mm;left:7.5mm;right:7.5mm;font:8pt var(--font);color:#333}
+body:has(#app){min-height:100vh;background:radial-gradient(circle,#14122613 1px,transparent 1.3px) 0 0/8px 8px,#f3efdf}
+button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none}
+button{background:none;padding:0;border:0;display:block}
+button:focus-visible,a:focus-visible{outline:4px solid #3b95ff;outline-offset:4px}
+nav{background:var(--ink);color:white;display:flex;justify-content:space-between;align-items:center;padding:16px max(3vw,calc((100vw - 1520px)/2));border-bottom:4px solid var(--gold)}
+.logo{font:900 italic clamp(23px,2.3vw,40px)/1 var(--display);letter-spacing:-1.5px;white-space:nowrap}
+.logo i{font:1.1em Georgia,'Segoe UI Symbol',serif;color:var(--gold);display:inline-block;margin-right:12px;transform:rotate(-14deg)}
+.logo span{color:var(--gold);margin-left:8px}
+nav aside,.tabs,.barhead,.step,.progress{display:flex;align-items:center;gap:24px;justify-content:space-between}
+nav button,.tabs button,.go{font:bold 16px var(--font);white-space:nowrap}
+nav .sel,nav button:hover{color:var(--gold)}
+.return{font-size:14px;white-space:nowrap;color:var(--gold)}
+.return:hover{text-decoration:underline}
+@media(min-width:781px){.return{margin-right:auto;margin-left:26px}}
+@media(max-width:340px){.logo{font-size:20px}.return{font-size:13px}}
+button.go{background:var(--gold);color:var(--ink);padding:12px 22px;box-shadow:3px 3px 0 #ac621f;border-radius:3px;transform:skew(-5deg)}
+button.go:hover{background:#fff0a0;color:var(--ink)}
+.inner{max-width:1520px;width:94vw;margin:0 auto;padding-bottom:50px}
+.barhead{margin:28px 0 22px}
+.barhead p{font-size:14px;font-weight:bold}
+.tabs{gap:8px;justify-content:flex-start;flex-wrap:wrap}
+.tabs button{border:2px solid transparent;padding:7px 14px;line-height:1.3;border-radius:3px}
+.tabs button.cur,.tabs button:hover{background:var(--ink);color:#fff}
+.gallery,.choices,.pair{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(13px,1.7vw,28px)}
+.pick{width:100%;border-radius:5%;min-width:0}
+.pick .stage,.pair .stage{display:block;border-radius:5%;box-shadow:3px 5px 0 #11111c35}
+.pick:hover .stage{box-shadow:0 0 0 4px #f3b62c,4px 9px 0 #14122644}
+.ends{padding:30px 0;font-size:14px;line-height:2;text-align:center}
+.ends button{display:inline;text-decoration:underline}
+.locked{overflow:hidden}
+dialog{max-width:96vw;max-height:96dvh;background:var(--ink);color:white;border:0;border-radius:12px;padding:48px 22px 17px;width:min(930px,123vh)}
+dialog::backdrop{background:#08091dee}
+.close{font:bold 32px/1 Arial,sans-serif;position:absolute;right:14px;top:7px;width:36px;height:36px;background:var(--ink);color:white;z-index:10;border-radius:50%}
+.pair{grid-template-columns:repeat(2,1fr);gap:15px}
+.step{margin-top:14px;font-size:16px;font-weight:bold}
+dialog a{color:#ffd65c;text-decoration:underline;text-underline-offset:3px}
+.reader{width:660px;padding:38px}
+.reader h2{font-size:28px}
+.reader h3{margin:24px 0 7px;color:#ffda54}
+.reader p{font-size:17px;line-height:1.85;margin:8px 0}
+.reader button.go{margin:24px auto 0}
+.quiz{max-width:1050px;margin:24px auto 0}
+.meter{margin:8px 0 16px;background:#c9c4b9}
+.meter i{display:block;height:6px;background:#176744}
+.question{background:var(--ink);padding:20px 27px 22px;color:white;border-radius:10px;line-height:1.65;font-size:18px}
+.question h2{font-size:24px;color:var(--gold);margin-bottom:3px}
+.question b{font-size:20px}
+.choices{margin:26px auto;grid-template-columns:repeat(3,1fr);max-width:min(100%,125vh)}
+.badge{font-weight:bold;font-size:16px;display:block;margin-top:13px}
+.pick.win .stage{box-shadow:0 0 0 6px #00a573}
+.pick.miss .stage{box-shadow:0 0 0 6px #cf3046}
+.pick:disabled{cursor:default}
+.feedback{margin-top:16px;line-height:1.55;display:flex;align-items:center;justify-content:space-between;gap:20px;border:2px solid var(--ink);border-radius:7px;background:white;padding:12px 20px}
+.feedback b{color:#00634a}
+.result{text-align:center;padding:40px 0;font-weight:bold}
+.result h2{font:italic 90px Impact,serif;color:#9e243b}
+.result button{display:inline-block;margin:20px 10px}
+.views,.switch{display:flex;align-items:center;gap:18px}
+.switch{gap:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:var(--paper)}
+.switch button{font:700 15px/1.4 var(--font);padding:7px 14px;white-space:nowrap}
+.switch button[aria-pressed=true]{background:var(--ink);color:var(--gold)}
+.switch button[aria-pressed=false]:hover{background:#ffdf7b}
+.switch button:focus-visible{outline-offset:-4px}
+.stacked .pick{display:grid;gap:10px;grid-template-columns:100%;align-content:start;border-radius:3%}
+@media(min-width:1000px){.gallery.stacked{grid-template-columns:repeat(3,1fr);row-gap:38px}}
+@media(min-width:591px) and (max-width:999px){.gallery.stacked{grid-template-columns:repeat(2,1fr);row-gap:32px}}
+@media(max-width:1240px){.views p{display:none}}
+@media(max-width:925px){.barhead{align-items:flex-start;flex-wrap:wrap;gap:10px}.views{width:100%;justify-content:space-between}.views p{display:block;font-size:13px}.switch button{font-size:14px;padding:6px 10px}}
+@media(max-width:365px){.views p{display:none}}
+@media(max-width:1100px){.gallery{grid-template-columns:repeat(3,1fr)}.barhead p{display:none}.tabs{gap:3px}.tabs button{font-size:15px}}
+@media(max-width:780px){nav{flex-wrap:wrap;gap:16px;padding:18px 3vw 12px}nav aside{width:100%;gap:6px}nav button,button.go{font-size:15px}button.go{padding:9px 15px}.barhead{margin:16px 0}.tabs button{font-size:14px;padding:5px 8px}.gallery{grid-template-columns:repeat(2,1fr)}.badge{font-size:14px}}
+@media(max-width:590px){.gallery{grid-template-columns:1fr;max-width:410px;margin:auto;gap:22px}.pair{grid-template-columns:1fr}.tabs button{font-size:13px;padding:5px 6px}.detail{padding:46px 10px 16px}.reader{padding:40px 20px}.reader p{font-size:16px}.step{font-size:14px}.quiz{margin-top:14px}.question{font-size:16px;padding:14px 17px}.question b{font-size:17px}.question h2{font-size:21px}.feedback{flex-wrap:wrap;gap:8px}.choices{display:grid;grid-template-columns:1fr;gap:12px;margin-top:16px}.choices .pick{display:flex;gap:22px;align-items:center;text-align:left;font-size:18px;background:#fff9e8;border:2px solid #191624;border-radius:7px;padding:8px 14px}.choices .badge{font-size:17px;margin:0;line-height:1.5}.choices .stage{width:70px;flex:none}.choices .win{background:#d7ffdf}.choices .miss{background:#ffdfd9}}
+</style></head><body><main id="app"></main><script>const scenes=[
+  {
+    "title": "花萼与标尺",
+    "scene": "温室把 5.8 厘米定为某品种鸢尾的花萼长度基准。园丁随机抽取 20 株，每株测一朵花。各株独立，长度近似正态，总体标准差未知。",
+    "ask": "这个品种的平均花萼长度是否偏离了基准？",
+    "why": "只有一组实测值，基准是事先定好的常数。用样本标准差估计均值的标准误，向上和向下的偏离都要考虑。",
+    "alt": [1, 2]
+  },
+  {
+    "title": "温室夜班",
+    "scene": "研究员给 18 株鸢尾逐一编号，在补光前后各测一次同一片叶的宽度。不同植株相互独立，每株叶宽的前后差值近似正态。",
+    "ask": "补光前后，鸢尾叶宽的总体平均变化量是否为零？",
+    "why": "同一株的两次测量要配成一对。逐株算出补光后减补光前的差值，再检验平均差，样本量按植株数计算。",
+    "alt": [2, 10]
+  },
+  {
+    "title": "两丛鸢尾",
+    "scene": "从两个鸢尾品种中各随机抽取 25 株，每株只测一次花萼长度。所有植株相互独立，两组长度都近似正态，可假定两个总体方差相等。",
+    "ask": "两个品种的平均花萼长度是否存在差异？",
+    "why": "两组植株之间没有配对关系。方差相等的假定允许合并估计组内方差，若方差不等，可改用 Welch 检验。",
+    "alt": [1, 11]
+  },
+  {
+    "title": "企鹅量鳍",
+    "scene": "调查队分别测量阿德利、帽带和巴布亚三种企鹅的鳍肢长度。每只企鹅只测一次，个体相互独立，三组数据都近似正态且方差相等。",
+    "ask": "三种企鹅的平均鳍肢长度是否至少有一组不同？",
+    "why": "唯一的分组因素是物种，共有三个水平。先做一次总体比较，即使结果显著，仍需进一步比较才能指出哪些物种不同。",
+    "alt": [2, 4]
+  },
+  {
+    "title": "方蟹换色衣",
+    "scene": "调查队按蓝、橙两种色型和雌、雄两种性别将方蟹分成四组，每组独立随机抽取 20 只测量甲壳宽度。各组宽度近似正态且方差相等。",
+    "ask": "雌雄方蟹的平均甲壳宽度之差会随色型改变吗？",
+    "why": "先在每种色型内算雌雄均值之差，再比较这两个差。问题指向交互作用，单独看色型或性别的主效应都不够。",
+    "alt": [3, 8]
+  },
+  {
+    "title": "根须大洗牌",
+    "scene": "从 8 株拟南芥中等概率抽出 4 株施用生长素，其余作对照。记录侧根数。假设处理对每株都无影响，逐一考察所有可能的分组。",
+    "ask": "随机分组时，均值差的绝对值至少和实测一样大的概率是多少？",
+    "why": "保留每株的观测值，按原规则列出全部 70 种分组，包含实际分组。双侧比较要数出绝对差大于或等于实测值的分组。",
+    "alt": [2, 11]
+  },
+  {
+    "title": "松林测高",
+    "scene": "林场独立抽取不同树龄的火炬松，每株只测一次树高。样本树龄从 4 岁到 12 岁，散点大致沿直线分布，树高的波动幅度相近。",
+    "ask": "怎样根据树龄估计林场里八岁火炬松的平均高度？",
+    "why": "要用树龄预测树高，两个变量的角色不同。拟合直线后代入八岁即可估计平均高度，单靠相关系数无法给出高度。",
+    "alt": [7, 9]
+  },
+  {
+    "title": "花瓣搭档",
+    "scene": "从同一种鸢尾中随机抽取 60 株，每株测一朵花的花瓣长度和宽度。各株独立，长和宽都有明显变化，散点呈倾斜的椭圆形，没有明显离群点。",
+    "ask": "花瓣长和宽的线性关系是正是负，有多强？",
+    "why": "长和宽都是定量变量，目标是描述直线关系的方向和强度。交换两列数据，系数不变，结果也不能说明因果关系。",
+    "alt": [6, 9]
+  },
+  {
+    "title": "螃蟹点名",
+    "scene": "调查队从海滩上独立随机抽取 200 只方蟹，逐只登记色型和性别。将蓝、橙两种色型与雌、雄交叉计数，假定两者独立时各格期望数都超过 5。",
+    "ask": "这片海滩上方蟹的色型与性别是否有关联？",
+    "why": "每只方蟹贡献两个分类标签，表格中记录的是只数。将各格实际只数与独立假设下的期望只数比较，能检验两者是否关联。",
+    "alt": [4, 7]
+  },
+  {
+    "title": "林下追光",
+    "scene": "在 30 个相互独立的样方里，研究员记录林下光照强度和幼苗平均高度。光照越强，幼苗通常越高，但增长逐渐放缓，散点明显弯曲。",
+    "ask": "按光照和苗高分别排序，两种次序的一致程度有多高？",
+    "why": "关心的是两列数据的次序是否一致。先分别编秩，再计算两列秩的相关，即使趋势弯曲也能反映单调关系。",
+    "alt": [6, 7]
+  },
+  {
+    "title": "玉米双生记",
+    "scene": "研究员把玉米苗按初始高度配成 15 对，每对随机选一株补光，另一株作对照。各对独立，最终株高差的分布近似对称，但尾部比正态分布厚。",
+    "ask": "利用差值的方向和大小次序，能否判断株高差的中心偏离零？",
+    "why": "每对先按同一方向计算株高差。去掉零差值，按绝对值排序，再看正差值占了多少秩。打散配对会丢失信息。",
+    "alt": [1, 11]
+  },
+  {
+    "title": "睡眠排行榜",
+    "scene": "从食草和食肉哺乳动物中各独立抽取一批个体，记录每日睡眠时长。两组没有配对关系，时长分布都明显右偏，形状和离散程度相近。",
+    "ask": "按睡眠时长合并排名，有一组的个体普遍睡得更久吗？",
+    "why": "两组个体相互独立，合并排序后求出一组的秩和。只有在两组分布形状相同、仅位置可能不同时，才宜解释为中位数的比较。",
+    "alt": [2, 10]
+  }
+];
+const people = {
+gosset: ['戈塞特','William Sealy Gosset','1876 – 1937','#1546a2','#67e5ff','https://commons.wikimedia.org/wiki/File:William_Sealy_Gosset.jpg'],
+fisher: ['费舍尔','Ronald Aylmer Fisher','1890 – 1962','#005843','#93ff96','https://commons.wikimedia.org/wiki/File:Ronald_Aylmer_Fisher_1952.jpg'],
+galton: ['高尔顿','Francis Galton','1822 – 1911','#682178','#ffadfa','https://commons.wikimedia.org/wiki/File:Francis_Galton,_1912.jpg'],
+pearson: ['卡尔·皮尔逊','Karl Pearson','1857 – 1936','#9f152a','#ffab88','https://mathshistory.st-andrews.ac.uk/Biographies/Pearson/pictdisplay/'],
+spearman: ['斯皮尔曼','Charles Spearman','1863 – 1945','#00577c','#69e7f7','https://en.wikipedia.org/wiki/File:Charles_Spearman.webp'],
+wilcoxon: ['威尔科克森','Frank Wilcoxon','1892 – 1965','#913211','#ffbd56','https://en.wikipedia.org/wiki/File:FrankWilcoxon.png']
+};
+const works=[
+['1908','均值的概然误差','The Probable Error of a Mean','https://doi.org/10.1093/biomet/6.1.1'],
+['1925','研究工作者的统计方法','Statistical Methods for Research Workers','https://mathshistory.st-andrews.ac.uk/Biographies/Fisher/'],
+['1935','试验设计','The Design of Experiments','https://www.math.uh.edu/~josic/old_website/myweb/teaching/2311H/reading/fisher_article_for_lady_tasting_tea.pdf'],
+['1886','遗传身高的均值回归','Regression Towards Mediocrity in Hereditary Stature','https://pdf.galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf'],
+['1896','回归、遗传与随机交配','Regression, Heredity, and Panmixia','https://doi.org/10.1098/rsta.1896.0007'],
+['1900','卡方检验论文','On the Criterion that a Given System of Deviations…','https://doi.org/10.1080/14786440009463897'],
+['1904','两事物关联的证明与度量','The Proof and Measurement of Association between Two Things','https://www.jstor.org/stable/1412159'],
+['1945','用排序法作个体比较','Individual Comparisons by Ranking Methods','https://doi.org/10.2307/3001968']
+];
+const suits=['♠','♣','♥','♦'], families=['均值比较','试验设计','变量关系','秩方法'];
+const cards=[
+['gosset','gosset',0,'单样本 t 检验','基准一击','一组样本的均值偏离基准吗？','独立观测，小样本看正态性。','μ₀ 是指定的总体均值，s 是样本标准差，n 是样本量。自由度为 n − 1。','麦穗来自他的啤酒厂工作。图中的两条曲线提醒你，小样本时 t 分布比标准正态分布的尾部更厚。戈塞特以 Student 为笔名发表了这篇论文。','t.test(x, mu = 5.8)'],
+['paired','gosset',0,'配对 t 检验','差值回响','同一个体的前后差值均值为零吗？','各对独立，小样本看差值正态性。','每对按同一方向相减得到 d，s<sub>d</sub> 是差值的样本标准差。分子是平均差，分母是平均差的标准误。n 为配对数，自由度为 n − 1。','月亮与两只钟指向一组经典睡眠数据。戈塞特比较了同一批人接受两种处理后的睡眠增加量。先按个体配对，再算差值。','t.test(after, before, paired = TRUE)'],
+['independent','gosset',0,'独立两样本 t 检验','双阵交锋','两个独立组的总体均值相同吗？','合并方差版，假定组内正态且等方差。','sₚ² 为两组样本方差按各自自由度加权的平均数。自由度为 n₁ + n₂ − 2。方差不等时可用 Welch 检验。','两丛大麦代表两组独立样本。戈塞特研究过大麦品种与产量，这张牌把他的 t 分布用于两组比较。','t.test(x, y, var.equal = TRUE)'],
+['fisher','fisher',1,'单因素方差分析','拆分变异','一个因素下，各组均值都相同吗？','独立重复，误差近似正态且等方差。','MS 表示均方，即平方和除以相应的自由度。k 组、总计 N 个观测时，分子和分母自由度为 k − 1 和 N − k。','英国洛桑试验站的田块是背景。费舍尔发展了方差分析。若总体检验显著，说明至少一组总体均值不同，具体哪几组还要进一步比较。','summary(aov(y ~ group))'],
+['factorial','fisher',2,'双因素方差分析','交互共振','因素 A 的效应会随 B 的水平改变吗？','平衡设计，每个组合有独立重复。','图示为交互项检验。MS 是均方，E 表示误差。两因素均为固定因素，假定误差独立、近似正态且等方差。','试验田上的两束光代表两个因素。费舍尔强调把多个因素放进同一试验。若交互明显，应分水平考察一个因素在不同条件下的效应。','summary(aov(y ~ A * B))'],
+['perm','fisher',2,'随机化置换检验','重排命运','随机分组能产生这么大的均值差吗？','按原分配规则枚举，双侧看绝对值。','各分配等概率时，N 是全部可能的分配数，包含原分配。K 是其中均值差绝对值不小于实测值的次数。检验每个单位都无处理效应的零假设。','茶杯源自“女士品茶”。8 杯茶里有 4 杯先加牛奶，若仅靠猜测分出全部 4 杯，成功概率为 1/70。这里用同一随机化原理比较均值差。','mean(abs(Tall) >= abs(Tobs))'],
+['galton','galton',3,'一元线性回归','直线预言','用一个变量预测另一个变量的均值。','线性关系，注意离群点和外推。','ŷ 是给定 x 的拟合值，b₀ 为截距。x 每增加 1 个单位，拟合均值改变 b₁ 个单位。最小二乘法让残差平方和最小。','背景的刻度和散点取自亲子身高研究的意象。高尔顿描述了回归均值现象。回归描述有方向的预测关系，因果解释还需要研究设计支持。','lm(y ~ x)'],
+['pearson','pearson',4,'Pearson 相关','线性共鸣','两个定量变量的线性关系有多强？','系数从 −1 到 1，易受离群点影响。','Sₓᵧ 是离均差乘积之和，Sₓₓ、Sᵧᵧ 是各自离均差平方和。两变量都要有变异。符号表示方向，绝对值越接近 1，线性关系越强。','椭圆形点云呼应皮尔逊对相关的研究。交换两个变量不会改变 r。弯曲关系也可能给出接近零的 r，先看散点图。','cor(x, y, method = "pearson")'],
+['chi','pearson',5,'卡方独立性检验','频数偏离','两个分类变量之间有关联吗？','使用独立计数，期望频数要足够大。','各个体相互独立，每个个体只计一次。O 是观测频数，E 是独立假设下的期望频数，等于行合计乘列合计再除以总数。求和遍历所有格子，自由度为行、列数各减一后相乘。','方格代表列联表。皮尔逊提出了用卡方统计量衡量观测与期望的偏离。这里将它用于独立性检验。若表格过于稀疏，可考虑精确检验。','chisq.test(tab, correct = FALSE)'],
+['spearman','spearman',6,'Spearman 秩相关','阶梯共鸣','两变量的排序是否呈单调关系？','允许弯曲趋势，并列值取平均秩。','R 和 S 分别是两个变量的秩。对两列秩计算 Pearson 相关，得到 rₛ。两列秩都要有变异，系数介于 −1 和 1 之间。','两段阶梯代表两列排名。斯皮尔曼研究如何度量两个事物的关联。一个指标随另一个持续升高但逐渐趋缓，也能有很高的秩相关。','cor(x, y, method = "spearman")'],
+['signed','wilcoxon',7,'Wilcoxon 符号秩检验','正负归位','配对差值的分布中心是否为零？','各对独立，差值分布近似对称。','先剔除零差值，再按差值绝对值排序，并列取平均秩。W⁺ 为正差值对应的秩之和。不同软件也可能报告另一种等价统计量。','成对的玉米株来自威尔科克森的经典例子。他用 15 对玉米的株高差展示了怎样同时利用差值方向和大小的次序。','wilcox.test(x, y, paired = TRUE)'],
+['wilcoxon','wilcoxon',7,'Wilcoxon 秩和检验','合榜争锋','两独立组的数值有整体高低之分吗？','合并排序。解释为位置差需同形分布。','Rᵢ 是合并两组后的秩，W 为第一组秩和。R 软件的两样本检验会从该秩和减去 n₁(n₁ + 1)/2，得到相应的 U 统计量。','两种颜色在同一列阶梯中交错，代表将两个独立组混合排序。威尔科克森在同一篇论文里分别讨论了配对和非配对的比较。','wilcox.test(x, y)']
+];
+
+const num=n=>String(n).padStart(2,'0');
+const frac=(x,y)=>`<span class="frac"><span>${x}</span><span>${y}</span></span>`;
+const root=x=>`<span class="rt">√<span>${x}</span></span>`;
+const bar=x=>`<i class="bar">${x}</i>`, x=bar("x"), d=bar("d");
+const forms=[
+'t = '+frac(x+' − μ<sub>0</sub>','s / '+root("n")),
+'t = '+frac(d,'s<sub>d</sub> / '+root("n")),
+'t = '+frac(x+'<sub>1</sub> − '+x+'<sub>2</sub>','s<sub>p</sub> '+root('1/n<sub>1</sub> + 1/n<sub>2</sub>')),
+'F = '+frac('MS<sub>组间</sub>','MS<sub>组内</sub>'),
+'F<sub>A×B</sub> = '+frac('MS<sub>A×B</sub>','MS<sub>E</sub>'),
+'p = '+frac('K','N')+'<em>全部分配中<br>至少同样极端的比例</em>',
+'ŷ = b<sub>0</sub> + b<sub>1</sub>x',
+'r = '+frac('S<sub>xy</sub>',root('S<sub>xx</sub> S<sub>yy</sub>')),
+'χ<sup>2</sup> = ∑ '+frac('(O − E)<sup>2</sup>','E'),
+'r<sub>s</sub> = <span class="roman">cor</span>(R, S)',
+'W<sup>+</sup> = <span class="summ">∑<small>d<sub>i</sub> &gt; 0</small></span> <span class="roman">rank</span>(|d<sub>i</sub>|)',
+'W = <span class="summ">∑<small>i ∈ 第一组</small></span> R<sub>i</sub>'];
+const g=i=>Math.floor(i/3), rank=i=>['A','2','3'][i%3], sym=i=>suits[g(i)]+'︎',pip=i=>rank(i)+sym(i);
+function stamp(i,b=''){return `<div class="index ${b} ${i>5?'red':''}"><b>${rank(i)}</b><span>${sym(i)}</span></div>`}
+function formula(i){return `<div class="formula m${i}"><div>${forms[i]}</div></div>`}
+function palette(i){let p=people[cards[i][1]];return `--tone:${p[3]};--shine:${p[4]};`}
+function face(i){
+let [key,pid,w,t,skill,q,rule]=cards[i],p=people[pid],work=works[w];
+return `<article class="card front" style="${palette(i)}">
+ <div class="portrait"><img alt="${p[0]}的漫画肖像" src="art/${key}.jpg" srcset="art/${key}.webp 540w, art/${key}.jpg 1122w" sizes="(max-width: 590px) ${mode==='quiz'?'70px':'94vw'}, 420px" loading="lazy" decoding="async"></div>
+ ${stamp(i)}<div class="book"><b>${work[0]}</b><span>${work[1]}</span></div>
+ <div class="hero ${p[0].length>=4?'long':''}"><h1>${p[0]}</h1><span>${p[1]}</span></div>
+ <div class="skill"><strong>${skill}</strong><b class="fit">${t}</b></div>
+ ${formula(i)}
+ <div class="stats"><div><b>统计特征</b><i></i><span>${families[g(i)]}</span></div>
+ <p class="fit">${q}</p><p class="fit">${rule}</p></div>
+ ${stamp(i,'flip')}</article>`
+}
+const titles=(i,k)=>`<header><span>${k}</span><b>${pip(i)}</b></header>`;
+function reverse(i){
+let [key,pid,w,t,skill,q,rule,expl,history,r]=cards[i],p=people[pid],work=works[w];
+return `<article class="card back" style="${palette(i)}">${titles(i,p[0]+'   /   '+families[g(i)])}
+<h2 class="fit">${t}</h2><div class="work"><b>${work[0]}　${work[1]}</b><span>${work[2]}</span></div>
+<section><h3>画中的线索</h3><p>${history}</p></section><section><h3>公式解读</h3><p>${expl}</p></section>
+<footer><b>R</b><code class="fit">${r}</code></footer></article>`
+}
+const seq=[4,1,6,9,3,11,7,2,8,0,10,5];
+const qno=i=>num(seq.indexOf(i)+1);
+function scene(i,answer=false){
+let s=scenes[i],c=cards[i];
+return `<article class="card case ${answer?'answer':''}" style="${answer?palette(i):'--tone:#2d234b;--shine:#ffd557'}">
+<header><span>${answer?'揭晓答案':'生物统计　/　情境牌'}</span><b>${answer?pip(i):'Q '+qno(i)}</b></header>
+${answer?`<h4>Q ${qno(i)}　${s.title}</h4><h2 class="fit">${c[3]}</h2>${formula(i)}
+<section><h3>出牌理由</h3><p>${s.why}</p></section>
+<div class="remind">${c[6]}</div><div class="sig">${people[c[1]][0]}　／　${c[4]}</div>`:
+`<div class="flash"><span>?</span><h2>${s.title}</h2></div><p class="story">${s.scene}</p><div class="ask">${s.ask}</div><div class="sig">选一张方法牌　·　说出一条依据</div>`}
+</article>`
+}
+const manuals=[
+[['怎么出牌','先把 12 张方法牌正面朝上摊开，情境牌洗好，问题面朝上放好。','每轮读一张情境牌。大家先写下自己的花色与点数，再同时亮出答案。','翻到情境牌背面。选对方法得 1 分，能结合题意说清理由再得 1 分。12 轮后总分最高者胜。'],
+['花色速查','♠　均值比较','一组对基准、成对看差值、两组独立比较。','♣　试验设计','区分单因素、多因素和按设计重排。','♥　变量关系','分清预测、线性相关与分类计数。','♦　秩方法','利用次序，分清相关、配对与独立。']],
+[['加赛 · 公式','方法选对后，用一张牌盖住方法牌下半部。','选一位对手指定一个公式符号。答题人说出它在本题中代表什么，再翻到方法牌背面核对。','答对多得 1 分。每人每局可发起一次。独自练习时，可以直接默写公式。'],
+['示范 · 配对','Q　同一株两次测量，公式中的 n 是什么？','A　n 是有效配对数。18 株各测两次，n 为 18。','Q　标准差从哪里来？','A　把两次测量按植株配对，按同一方向相减，再对这 18 个差值求样本标准差。']],
+[['加赛 · 变招','选出一个已完成的情境。只改变原题中的一项条件或研究目标，使答案变成另一张方法牌。','先说改动，再报新牌。其他玩家用牌面的统计特征核对。','改动合理且能说清依据，加 1 分。每人每局可发起一次。总分相同时也可用它决胜。'],
+['示范 · 换目标','原题用树龄估计指定年龄的树高，出一元线性回归牌。','现在只关心树龄和树高之间的线性关联方向与强度，出 Pearson 相关牌。','再改成只比较两个排序是否一致，就可以换成 Spearman 秩相关牌。']]];
+function manual(i,b){
+let [t,...lines]=manuals[i][+b];
+return `<article class="card manual" style="--tone:#141523;--shine:#ffd452"><header><span>生物统计　/　玩法</span><b>0${i+1}</b></header><h2>${t}</h2>${lines.map((x,k)=>`<p class="${lines.length==8?k%2?'small':'list':''}">${x}</p>`).join('')}<div class="sig">♠︎　♣︎　♥︎　♦︎</div></article>`
+}
+function fitText(root=document){
+ for(let el of root.querySelectorAll('.fit')){
+ let f=Number.parseFloat(getComputedStyle(el).fontSize);
+ while(el.scrollWidth>el.clientWidth+1 && f>18){f-=0.5;el.style.fontSize=f+'px'}
+ }
+}
+const emit=(n,b=false)=>n<12?(b?reverse(n):face(n)):n<24?scene(seq[n-12],b):manual(n-24,b);
+function stage(n,b=false){return `<div class="stage">${emit(n,b)}</div>`}
+function scales(root=document){for(let s of root.querySelectorAll('.stage'))s.firstElementChild.style.transform='scale('+s.getBoundingClientRect().width/630+')';fitText(root)}
+
+const app=document.getElementById('app'),all=cards.map((_,i)=>i);
+let group=-1,deck=[],points=0,round=0,answers=[],mode='gallery',cur=-1,lastTrigger;
+let doubleView=location.hash==='#pairs';
+const shuffle=a=>{let r=a.slice();for(let j=r.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[r[j],r[k]]=[r[k],r[j]]}return r};
+const fromEnglish=new URLSearchParams(location.search).get('lang')==='en';
+function toolbar(){
+return `<nav><a class="logo" href="#图鉴" data-op="gallery"><i>♠︎</i>生物统计<span>奇妙对决</span></a>
+<a class="return" href="${fromEnglish?'../../en/games/':'../'}">${fromEnglish?'← Games':'← 返回游戏页'}</a><aside>
+<button data-op="gallery" class="${mode=='gallery'?'sel':''}">卡牌图鉴</button>
+<button data-op="rules">玩法</button><button data-op="sources">出处</button>
+<button class="go" data-op="game">${deck.length&&round<deck.length?'继续挑战':'抽题挑战'}　↗</button></aside></nav>`}
+function page(body){
+app.innerHTML=toolbar()+`<div class="inner">${body}</div><dialog id="pop"></dialog>`;scales();window.scrollTo(0,0)}
+function gallery(){
+mode='gallery';let chosen=[0,4,6,10,1,3,7,9,2,5,8,11].filter(i=>group<0||g(i)==group);
+page(`<div class="barhead"><div class="tabs">${['全套',...families].map((v,j)=>`<button data-op="group" data-i="${j-1}" class="${group===j-1?'cur':''}">${j?('' +suits[j-1]+'︎ '):''}${v}</button>`).join('')}</div><div class="views"><p>共 ${chosen.length} ${doubleView?'组 · 点牌放大':'张 · 点牌查看背面'}</p><div class="switch" role="group" aria-label="图鉴版式"><button data-op="layout" data-i="0" aria-pressed="${!doubleView}">竖版单卡</button><button data-op="layout" data-i="1" aria-pressed="${doubleView}">竖版双卡</button></div></div></div>
+<div class="gallery${doubleView?' stacked':''}">${chosen.map(i=>`<button class="pick" data-op="open" data-i="${i}" aria-label="查看 ${cards[i][3]}${doubleView?'正面和背面说明':''}">${stage(i)}${doubleView?stage(i,true):''}</button>`).join('')}</div>
+<div class="ends">6 位统计学家　 /　 12 种统计方法　 /　 12 道情境题　<button data-op="sources">照片和代表作出处 ↗</button></div>`)}
+function popup(s,t=''){
+const pop=document.getElementById('pop');pop.className=t;pop.innerHTML=`<button class="close" data-op="close" aria-label="关闭">×</button>${s}`;
+if(!pop.open){lastTrigger=document.activeElement;pop.showModal();pop.addEventListener('close',()=>{document.body.classList.remove('locked');lastTrigger?.focus({preventScroll:true})},{once:true})}
+document.body.classList.add('locked');scales(pop);pop.scrollTop=0
+}
+function view(i){
+cur=i;let w=works[cards[i][2]];popup(`<div class="pair">${stage(i)}${stage(i,true)}</div><div class="step"><button data-op="prev">← 上一张</button><a target="_blank" rel="noreferrer" href="${w[3]}">查阅出处 ↗</a><button data-op="next">下一张 →</button></div>`,'detail')}
+function rules(){popup(`<h2>两种玩法</h2><h3>单人练习</h3><p>点“抽题挑战”，读完题目，在三张牌里选最符合研究目标的一张。每题 1 分，答完可以重练错题。回图鉴查资料时，本局进度会保留到刷新页面为止。</p><h3>课堂对决</h3><p>把方法牌摊开，情境牌打乱，题面朝上。每轮读一题，大家同时写下要出的花色和点数，亮牌后再说理由。翻情境牌核对答案。方法选对得 1 分，理由也正确再得 1 分。12 轮后得分最高者获胜。</p><h3>加赛</h3><p>遮住公式，解释一个符号。也可以只改一项实验条件，换出另一张合理的方法牌。成功一次加 1 分，每人每种加赛限一次。</p><button data-op="game" class="go">${deck.length&&round<deck.length?'继续挑战':'抽题挑战'} ↗</button>`,'reader')}
+const booklinks=[
+['R 官方手册 · t 检验','https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html'],
+['宾州州立大学 · 方差分析','https://online.stat.psu.edu/stat800/Lesson09'],
+['随机化检验','https://pmc.ncbi.nlm.nih.gov/articles/PMC6405018/'],
+['宾州州立大学 · 回归与相关','https://online.stat.psu.edu/stat500/Lesson09'],
+['宾州州立大学 · 卡方检验','https://online.stat.psu.edu/stat500/Lesson08'],
+['R 官方手册 · 相关系数','https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html'],
+['R 官方手册 · 秩检验','https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html']];
+const link=(u,t)=>`<a href="${u}" rel="noreferrer" target="_blank">${t} ↗</a>`;
+function sources(){popup(`<h2>肖像、代表作与公式</h2><p>以历史照片为参考，用内置图像生成工具绘制漫画。背景是代表性研究的艺术化表达。立牌上的中文题名采用简译或简称，年份指作品发表时间。牌面公式采用现代记号，人物与方法按学术贡献关联。</p>
+<h3>肖像参考</h3><p>${Object.values(people).map(p=>link(p[5],p[0])).join('　')}</p>
+<p>费舍尔的三幅插画参考 Barry Eagel 的 ${link(people.fisher[5],'Ronald Aylmer Fisher 1952')}，改绘为彩色漫画并重构背景与服装，三幅改编插画沿用 ${link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')}。</p>
+<h3>代表作与历史资料</h3>${works.map((w,i)=>`<p>${w[0]}　${link(w[3],w[2])}</p>`).join('')}
+<h3>方法与记号</h3><p>${booklinks.map(([n,u])=>link(u,n)).join('<br>')}</p>
+<p>情境根据生物统计学第 4 至 8 章的课程主题改编，数字用于练习。R 示例中，分组变量按因子处理，配对数据先按个体对齐。</p>`,'reader')}
+function start(arr=all){deck=shuffle(arr);round=points=0;answers=[];play()}
+function play(){
+mode='quiz';if(!deck.length||round===deck.length)return start();
+let i=deck[round],s=scenes[i],opts=shuffle([i,...s.alt]),picked=answers[round];
+page(`<div class="quiz"><div class="progress"><strong>挑战　${num(round+1)} / ${num(deck.length)}</strong><span>已得 ${points} 分</span></div>
+<div class="meter"><i style="width:${(round+(picked===undefined?0:1))/deck.length*100}%"></i></div>
+<div class="question"><h2>${s.title}</h2><p>${s.scene}</p><b>${s.ask}</b></div>
+<div id="response"></div>
+<div class="choices">${opts.map((n,k)=>`<button class="pick" data-op="answer" data-i="${n}" aria-label="${cards[n][3]}">${stage(n)}<span class="badge">${'ABC'[k]}　${cards[n][3]}</span></button>`).join('')}</div></div>`);if(picked!==undefined)reveal(picked)}
+function reveal(j){
+let i=deck[round];document.querySelectorAll('.choices button').forEach(e=>{e.disabled=true;e.classList.toggle('win',+e.dataset.i===i);e.classList.toggle('miss',+e.dataset.i===j&&j!==i)});
+document.getElementById('response').innerHTML=`<div class="feedback"><div><b>${i===j?'答对了　＋1':'本题选'}　${cards[i][3]}</b><p>${scenes[i].why}</p></div><button class="go" data-op="advance">${round===deck.length-1?'查看得分':'下一题'} →</button></div>`;document.getElementById('response').scrollIntoView({block:'nearest'})}
+function result(){
+let bad=deck.filter((i,k)=>answers[k]!==i);page(`<div class="result"><p>本局得分</p><h2>${points} / ${deck.length}</h2><p>${bad.length?'点下面的方法牌，回顾刚才的选择。':'全部答对！试试用一句话解释每个公式。'}</p>
+${bad.length?`<button class="go" data-op="retry">重练错题　${bad.length}</button>`:''}<button class="go" data-op="again">再来一局 ↗</button></div>
+<div class="gallery">${bad.map(i=>`<button class="pick" data-op="open" data-i="${i}">${stage(i)}</button>`).join('')}</div>`)}
+document.addEventListener('click',e=>{
+let btn=e.target.closest('[data-op]');if(!btn){if(e.target.tagName==='DIALOG'&&e.target.matches(':modal')&&(e.offsetX<0||e.offsetY<0||e.offsetX>e.target.offsetWidth||e.offsetY>e.target.offsetHeight))e.target.close();return}
+e.preventDefault();let i=+btn.dataset.i,op=btn.dataset.op;
+if(op==='layout'){doubleView=i===1;gallery();return}
+const handlers={gallery:()=>{group=-1;gallery()},group:()=>{group=i;gallery()},open:()=>view(i),close:()=>document.querySelector('dialog').close(),prev:()=>view((cur+11)%12),next:()=>view((cur+1)%12),rules,sources,game:()=>{document.querySelector('dialog')?.close();play()},answer:()=>{if(answers[round]!==undefined)return;answers[round]=i;points+=Number(i===deck[round]);reveal(i)},advance:()=>{if(++round===deck.length)result();else play()},again:()=>start(),retry:()=>start(deck.filter((n,k)=>n!==answers[k]))};handlers[op]?.()
+});
+document.addEventListener('keydown',e=>{if(document.querySelector('.detail[open]')&&['ArrowLeft','ArrowRight'].includes(e.key))view((cur+(e.key==='ArrowLeft'?11:1))%12)});
+window.addEventListener('resize',()=>scales());document.fonts.ready.then(()=>scales());
+if(location.hash==='#challenge')start();else gallery();
+</script></body></html>

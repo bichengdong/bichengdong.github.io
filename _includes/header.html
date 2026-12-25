@@ -11,7 +11,7 @@
 <header class="academic-header">
   <nav class="wrapper academic-nav" aria-label="{{ nav_label }}">
     <a href="{{ home_path | relative_url }}"{% if page_path == home_path %} aria-current="page"{% endif %}>{{ home_label }}</a>
-    {% assign sections = 'publications,database,teaching,cv' | split: ',' %}
+    {% assign sections = 'publications,database,teaching,games,cv' | split: ',' %}
     {% for section in sections %}
       {% assign path = home_path | append: section | append: '/' %}
       {% assign section_page = site.pages | where: 'url', path | first %}
