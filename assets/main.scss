@@ -49,8 +49,13 @@ $content-width: 880px;
   color: $text-color;
   white-space: nowrap;
 }
+.academic-nav .nav-short { display: none; }
+@media (max-width: 39rem) {
+  .academic-nav .nav-full { display: none; }
+  .academic-nav .nav-short { display: inline; }
+}
 .academic-nav a:hover { color: var(--academic-accent); }
-.academic-nav a[aria-current="page"] {
+.academic-nav a[aria-current] {
   color: var(--academic-accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -131,6 +136,7 @@ a:focus-visible { outline: 2px solid $brand-color; outline-offset: 3px; }
     padding-inline-start: clamp(.25rem, 1.15vw, .5rem);
   }
   .academic-nav:lang(en) {
-    font-size: clamp(.75rem, 3.75vw, .95rem);
+    font-size: clamp(.75rem, 3.55vw, .95rem);
+    gap: .25rem;
   }
 }

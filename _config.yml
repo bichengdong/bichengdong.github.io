@@ -36,8 +36,13 @@ navigation:
     url: /publications/
   - title: Database | 数据库
     url: /database/
-  - title: Games | 游戏
-    url: /games/
+  - title: Statistics Universe | 统计宇宙
+    url: /statistics/
+    children:
+      - title: Statistical map | 统计地图
+        url: /statistics/map/
+      - title: Games | 游戏
+        url: /games/
   - title: CV
     url: /cv/
 

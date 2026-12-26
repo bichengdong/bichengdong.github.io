@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>统计学派世界地图 · 1763–2006</title>
+<meta name="description" content="从 1763 年到 2006 年，按地点、年代和学派浏览 15 位统计学家的贡献，对照频率派和贝叶斯派的推断方法。">
+<style>
+:root{color-scheme:dark;--black:#100b21;--paper:#fff8df;--gold:#ffde4e;--F:#4bf6dc;--B:#ff76b2;--main:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;--headline:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;--year:Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--main);background:#110c23;color:var(--paper);overflow-x:hidden}button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}button:focus-visible,a:focus-visible{outline:3px dashed var(--gold);outline-offset:4px}a:hover,button:hover{color:var(--gold)}[hidden]{display:none!important}.F{--a:var(--F)}.B{--a:var(--B)}
+#sizing{margin:auto;width:100%;position:relative;overflow:hidden}#canvas{width:1920px;height:1092px;position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:radial-gradient(ellipse at 55% 43%,#423176,#251842 76%,#1b1236 99%);isolation:isolate}
+#canvas:before,.dots{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(#02001d66 1.6px, transparent 1.8px) 0 0 / 7px 7px;z-index:-1}
+#rays{position:absolute;inset:0;pointer-events:none;z-index:-1}
+header{height:110px;display:flex;gap:28px;align-items:center;position:relative;background:linear-gradient(98deg,#180e2a 0%,#201435 55%,#120b22 90%);border-bottom:5px solid #070317;box-shadow:0 2px 0 #a883dd55;z-index:2;padding:0 42px}
+header:before{content:"";position:absolute;width:115px;top:0;bottom:0;left:-18px;background:repeating-linear-gradient(-65deg,var(--gold) 0 9px,transparent 10px 18px);transform:skewX(-14deg);mask-image:linear-gradient(90deg,black,transparent)}
+h1{margin:0;white-space:nowrap;font-size:56px;letter-spacing:1px;font-weight:1000;font-family:var(--headline);color:#fff8db;transform:skew(-11deg) rotate(-2deg);-webkit-text-stroke:2px currentColor;text-shadow:-3px 4px #20102b,-6px 8px #d32680;line-height:1.3}
+h1 em{font-style:normal;color:var(--gold)}.brand{display:flex;align-items:center;gap:23px;margin-left:18px;position:relative}
+.era{display:flex;flex-direction:column;letter-spacing:3px;color:var(--gold);font:italic 31px/1 var(--year);transform:skewX(-5deg);white-space:nowrap}
+.era small{font:bold 14px/2 Arial;letter-spacing:4.4px;color:#e7d9ff}
+.flourish{color:var(--gold);font-size:37px;position:absolute;right:-14px;top:-8px}
+#filters{display:flex;align-items:stretch;gap:10px;transform:skewX(-12deg);margin-left:auto}
+#filters button,.cta{background:#332453;color:#fff;border:2px solid #83699d;padding:10px 24px;font-size:24px;font-weight:900;box-shadow:4px 5px 0 #060412;white-space:nowrap}
+#filters button{color:var(--a);background:#261937;border-color:var(--a)}#filters button:first-child{--a:var(--gold)}
+#filters button[aria-pressed=true],#filters button:hover{background:var(--a);color:var(--black)}
+#filters b{display:inline-block;transform:skewX(12deg);font-weight:900}
+#filters i{display:inline-block;font-style:normal;font-size:21px;padding-right:7px}
+#filters small{font:21px var(--year);opacity:.85;padding-left:12px}
+.tools{display:flex;gap:27px;align-items:center}.tools button{font-size:21px;font-weight:bold;display:flex;gap:9px;align-items:center;white-space:nowrap}.tools svg,.phoneTools svg{width:25px;height:25px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#mapWrap{position:absolute;inset:110px 0 98px;overflow:hidden}
+#map{width:1920px;height:884px;position:absolute;top:0;left:0;transform-origin:0 0;touch-action:manipulation}
+#basemap,#paths,#decor,#mapText,#pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#basemap{filter:drop-shadow(0 8px 0 #0b0720) drop-shadow(0 0 22px #1b112e)}
+#paths{overflow:visible}#paths g{transition:opacity .14s}
+#paths .under{stroke:#110923;stroke-width:6px;fill:none;stroke-linejoin:round}#paths .over{stroke:var(--a);stroke-width:3;fill:none;stroke-linejoin:round}
+#paths .hot .over{stroke:var(--gold);stroke-width:4.5}
+#paths .hot{filter:drop-shadow(0 0 6px var(--a))}#paths .hot .mark{fill:var(--gold)}
+#mapText{font-size:20px;font-weight:800;fill:#e9e4ffb8;letter-spacing:10px;text-anchor:middle;paint-order:stroke;stroke:#211938bf;stroke-width:4px;stroke-linejoin:round}
+#mapText .ocean{font:bold italic 16px Arial;letter-spacing:5px;fill:#c0c6ff88;stroke-width:1px}
+.cardpin{position:absolute;width:294px;height:138px;display:flex;align-items:center;justify-content:flex-start;transform:translate(-50%,-50%);pointer-events:auto;isolation:isolate;color:white;z-index:2}
+.cardpin .unit{position:relative;display:flex;align-items:center;transform:rotate(-3deg);transform-origin:center;transition:transform .16s ease-out}
+.cardpin.hot{z-index:6}.cardpin.hot .unit{transform:rotate(0deg) scale(1.09);filter:drop-shadow(0 0 8px #ffdf5577)}
+.cardpin.hot .caption{color:var(--gold)}.photo{width:131px;height:138px;position:relative;flex:none;display:block;isolation:isolate}
+.photo img{display:block;position:absolute;width:144px;height:144px;bottom:11px;left:-6px;object-fit:contain;filter:drop-shadow(-2px 0 0 #fff9ec) drop-shadow(2px 1px 0 #fff9ec) drop-shadow(3px 3px 0 #09061b)}
+.photo:before,.photo:after{position:absolute;content:"";inset:4px -4px 2px -6px;transform:rotate(-7deg);clip-path:polygon(2% 32%,27% 33%,25% 2%,48% 22%,66% 0,72% 26%,100% 16%,85% 47%,99% 68%,80% 70%,90% 96%,62% 87%,43% 100%,37% 85%,8% 97%,16% 72%,0 69%,11% 54%);background:#10091f;z-index:-1}
+.photo:after{inset:9px 1px 7px -1px;background:radial-gradient(#18053566 1px,transparent 1.3px) 0 0/5px 5px,var(--a)}
+.B .photo:before,.B .photo:after{clip-path:polygon(4% 31%,31% 30%,52% 0%,64% 21%,99% 8%,88% 43%,100% 58%,76% 91%,46% 100%,19% 83%,1% 61%,13% 51%);transform:rotate(5deg)}
+.label{flex:none;display:flex;text-align:left;flex-direction:column;margin-left:-20px;z-index:3;align-items:flex-start;padding-top:7px;filter:drop-shadow(3px 4px #0e071c)}
+.ribbon,.caption,.town{display:inline-block;white-space:nowrap;position:relative}
+.ribbon{font-size:26px;line-height:38px;font-weight:1000;color:#100921;background:var(--a);padding:0 19px 0 14px;transform:skewX(-10deg);box-shadow:0 0 0 3px #0e071c;letter-spacing:1px;-webkit-text-stroke:.7px currentColor}
+.ribbon.long{font-size:22px;letter-spacing:0}.ribbon:after{content:"";right:4px;top:3px;width:4px;height:32px;background:#180827;position:absolute}
+.town,.caption{font:bold 21px/1.46 var(--main);background:#120c25;padding:0 9px 0 12px;color:#fffbed;letter-spacing:.2px;transform:skewX(-6deg)}
+.town{margin-left:-4px;padding-top:2px}.town b{font:24px var(--year);color:var(--a);margin-right:10px;letter-spacing:1.1px}
+.caption{margin-left:-8px;font-size:20px;padding-bottom:3px;background:#120c25;color:#efeaff}
+.caption.long{font-size:19px}.cardpin .sigil{position:absolute;left:0;bottom:0;display:grid;place-items:center;font:900 19px Arial;width:33px;height:33px;background:var(--a);border:3px solid var(--black);color:var(--black);transform:rotate(9deg);box-shadow:2px 2px 0 var(--black);z-index:4}
+.cardpin .sigil.B{transform:rotate(-8deg)}
+#stamps{position:absolute;bottom:14px;right:32px;text-align:right;color:#e2d9fd;font:17px/1.55 Arial,var(--main);text-shadow:0 1px #100b21}
+#stamps a{text-underline-offset:3px}#stamps small{display:block;font-size:16px}
+#hint{position:absolute;bottom:24px;left:37px;font-size:20px;color:#ede0ff;display:flex;align-items:center;gap:11px}
+#hint svg{height:29px;fill:var(--gold);transform:rotate(-16deg)}
+#zoom{display:flex;position:absolute;left:40px;bottom:74px;gap:6px}
+#zoom button{background:#140b2b;border:2px solid #8d81b7;padding:2px 12px;font:bold 26px/1.32 Arial,var(--main);min-width:46px;box-shadow:3px 3px #0c071c}
+#zoom .small{font-size:19px}#zoom button:disabled{opacity:.48;cursor:default}
+footer{display:flex;position:absolute;bottom:0;left:0;right:0;height:98px;align-items:center;background:#120c24;border-top:4px solid #090619;box-shadow:0 -2px #826da2;padding:0 34px;gap:36px}
+#start{display:flex;align-items:center;font-size:23px;color:var(--gold);font-weight:900;gap:14px;white-space:nowrap}
+.play{background:var(--gold);width:45px;height:45px;clip-path:polygon(0 0,90% 50%,0 100%,12% 50%)}
+.track{display:flex;flex:1;align-items:center;position:relative;height:76px}
+.track:before{content:"";position:absolute;left:2%;right:2%;top:23px;height:2px;background:#736492}
+.track button{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;gap:6px;font:23px var(--year);letter-spacing:1px;color:#f7f1fa}
+.track i{border-radius:50%;border:3px solid #120c24;background:var(--a);height:20px;width:20px;box-shadow:0 0 0 2px var(--a)}
+.track .B i{border-radius:0;transform:rotate(45deg) scale(.85)}
+.track button:hover,.track .hot{color:var(--gold)}.track .hot i{box-shadow:0 0 0 4px var(--gold)}
+#posterbar,.printTitle,.mobileOnly{display:none}
+#canvas.poster .tools,#canvas.poster #zoom,#canvas.poster #hint,#canvas.poster footer,#canvas.poster #filters button:first-child{display:none}
+#canvas.poster #filters button{background:var(--a);color:#120a23}
+#canvas.poster #posterbar{display:flex;gap:50px;align-items:center;justify-content:space-between;position:absolute;bottom:0;height:94px;padding:0 42px;background:#110b22;box-shadow:0 -3px #8366ab;width:100%;font-size:22px}
+#posterbar strong{color:var(--a);margin-right:17px;font-size:25px}#posterbar small{font-size:17px;color:#d4cde7;line-height:1.6}
+#canvas.poster .printTitle{display:block;position:absolute;left:36px;bottom:14px;color:#ddd4f1;font-size:17px}
+#canvas.poster #stamps small{font-size:16px}
+#canvas.poster #stamps a{display:none}#canvas.poster #stamps:before{content:'© OpenStreetMap contributors  ·  www.openstreetmap.org/copyright';font-size:16px}
+dialog{color:var(--paper);border:2px solid #a493c4;background:#1e1535;padding:0;max-width:min(94vw,800px);width:100%;max-height:93dvh;box-shadow:7px 8px 0 #0b051a;overscroll-behavior:contain}
+dialog::backdrop{background:#0a0617c0;backdrop-filter:blur(3px)}dialog a{color:var(--a,var(--gold));text-underline-offset:3px}
+#close{position:absolute;top:10px;right:11px;width:38px;height:38px;z-index:4;background:#140b2b;color:#fff;font:bold 29px/1 Arial;border:2px solid #fef2da;box-shadow:3px 3px #100923}
+#close:hover{color:var(--gold)}.feature{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;background:linear-gradient(115deg,var(--a) 0 33%,#110d24 33.2% 35%,#2e214c 35.3%);min-height:220px}
+.feature:before{content:"";position:absolute;inset:0;background:radial-gradient(#150d3580 1.5px,transparent 1.8px) 0 0/6px 6px;z-index:-1}.feature img{width:34%;align-self:flex-end;filter:drop-shadow(3px 2px #fffae9) drop-shadow(4px 5px #09031b)}
+.feature>div{padding:26px 20px 19px 28px;flex:1}.feature h2{font-size:clamp(25px,4.3vw,42px);transform:skewX(-6deg);margin:4px 0;color:var(--a);text-shadow:2px 3px #100824}.feature small{font:bold 17px Arial;letter-spacing:.7px}.kicker{white-space:nowrap;font-size:16px;font-weight:bold;color:var(--gold)}.where{display:block;margin-top:20px;font-size:18px;font-weight:bold}.where a{color:var(--paper)}
+.copy,.notes{padding:24px 30px}.copy h3{margin:0 0 8px;font-size:25px;color:var(--a)}.copy p,.notes p{font-size:17px;line-height:1.8;margin:5px 0 12px}.cite{border-top:1px solid #695686;padding-top:11px;font-size:14px;line-height:1.9;color:#ded4ee}.cite a{margin-right:10px}.next{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.next button,.cta{background:var(--a,var(--gold));padding:8px 15px;color:#130a21;font-weight:bold;box-shadow:3px 3px #0a0615}.next button:hover{background:var(--gold)}.notes h2{margin:0 24px 14px 0;color:var(--gold);font-size:28px}.notes ol{padding-left:20px}.notes li{padding:10px 3px;border-top:1px solid #473564} .notes li small{display:block;font-size:14px;margin:7px 0 0;line-height:1.5}.notes .pair{padding:16px 19px 4px;background:#100b23;border-left:5px solid var(--a);margin:12px 0}.notes h3{color:var(--a);margin:0 0 6px}
+@media (min-width:1000px) and (min-aspect-ratio: 3/2){body{min-height:100vh;display:grid;place-content:center stretch}}
+@media(max-width:999px){
+body{background:#1b1133}.mobileOnly{display:block}#mHead{padding:14px 14px 8px;background:#120c24}#mHead h2{font-size:clamp(25px,6.3vw,42px);color:var(--gold);margin:0 0 12px;transform:skewX(-7deg);text-shadow:-2px 2px #b40e6c}#mHead h2 small{display:inline-block;font:italic 17px var(--year);color:var(--paper);margin-left:5px}.phoneTools{display:flex;gap:10px;flex-wrap:wrap}.phoneTools button{font-weight:bold;color:var(--a,var(--paper));font-size:14px;min-height:38px}.phoneTools button.on{border-bottom:2px solid var(--gold)}
+#mMap{position:relative;overflow:hidden;background:#20173b}#mMap #sizing{overflow:auto;max-height:54vh;touch-action:pan-x pan-y pinch-zoom}#mMap #canvas {height:884px}#canvas header,#canvas footer,#canvas #hint,#canvas #zoom,#canvas #stamps{display:none}#mapWrap{inset:0}#mAttr{padding:6px 12px;font-size:11px;line-height:1.75;color:#e4d6f8;background:#120c26}
+#mobileList{display:grid;padding:12px 9px 24px;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:6px 14px}.line{display:flex;align-items:center;gap:12px;text-align:left;background:#281c45;border-left:3px solid var(--a);padding-right:10px}.line img{width:70px;height:70px;object-fit:contain;align-self:flex-end}.line strong{color:var(--a);font-size:17px}.line small{display:block;font-size:14px;line-height:1.5;color:#efe9ff;margin-top:3px}.line b{padding-right:9px;color:var(--gold)}.line i{margin-left:auto;color:var(--a);font-size:22px}
+}
+@media(max-width:600px){.feature{min-height:155px}.feature>div{padding:30px 6px 16px 7px}.feature img{width:35%}.feature small{font-size:13px;letter-spacing:0}.kicker{font-size:13px}.where{font-size:14px;margin-top:8px}.copy,.notes{padding:17px}.copy p,.notes p{font-size:16px}.next button{font-size:14px;padding:9px}.copy h3{font-size:20px}#close{width:30px;height:30px;font-size:21px;top:6px;right:7px}.feature h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#stamps{bottom:112px;font-weight:500}#hint{bottom:124px}#zoom{bottom:172px}#canvas.poster .printTitle{bottom:111px;max-width:475px;line-height:1.65}
+.label{filter:none}.town,.caption{box-shadow:3px 3px #0b0619}
+.cardpin .unit{transform:none}.cardpin .photo{transform:rotate(-3deg)}
+.ribbon{transform:skewX(-10deg) rotate(-2deg);margin-bottom:1px}
+.ribbon.long{font-size:23px}
+.cardpin.hot .unit{filter:none;transform:scale(1.055)}.cardpin.hot .ribbon{background:var(--gold)}
+.cardpin.hot .photo:after{background-color:var(--gold)}.cardpin.hot .photo{filter:drop-shadow(0px 0px 10px #ffe7468c)}
+.cardpin .sigil{font-size:20px}
+.phoneTools{column-gap:13px}
+.region{width:100%;display:block;max-height:60vh;background:#292258;border:1px solid #877cc0}
+.cityList{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:12px 0}.cityList button{display:flex;text-align:left;align-items:center;gap:7px;border-left:3px solid var(--a);background:#302149;color:var(--a);font-size:15px;font-weight:bold}.cityList button:hover{color:var(--gold)}.cityList img{width:55px}.cityList small{display:block;color:var(--paper);font-size:14px;margin-top:3px;white-space:nowrap}
+.mapSource{font-size:14px;margin:6px 0}.notes .mini{line-height:1.6;font-size:15px;margin-bottom:10px}.notes .plain{color:var(--gold);text-decoration:underline}
+@media(max-width:999px){#mMap #sizing{max-height:54dvh}#mHead h2{display:flex;align-items:center;gap:8px}#mHead h2 small{font-size:16px}.phoneTools{gap:6px 10px}}
+#atlas-nav{display:flex;align-items:center;gap:clamp(16px,3vw,32px);padding:0 max(4vw,14px);background:#100b21;border-bottom:1px solid #463760;font-size:15px}
+#atlas-nav a{padding:12px 0;text-decoration:none}
+#atlas-nav a:first-child{margin-right:auto}
+#atlas-nav a:hover,#atlas-nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+:fullscreen #atlas-nav{display:none}
+@media(max-width:365px){#mHead h2{font-size:21px}#mHead h2 small{font-size:14px}#atlas-nav{font-size:14px}}
+</style></head>
+<body>
+<nav id="atlas-nav" aria-label="统计宇宙导航">
+  <a href="../">← 统计宇宙</a>
+  <span aria-current="page">统计地图</span>
+  <a href="../../games/">游戏</a>
+</nav>
+<div id="mHead" class="mobileOnly"><h2>统计学派世界地图 <small>1763 — 2006</small></h2>
+<div class="phoneTools"><button data-school="all" class="on">全部</button><button class="F" data-school="F">● 频率派</button><button class="B" data-school="B">◆ 贝叶斯派</button><button data-compare>学派对照</button><button data-region>欧洲</button><button data-sources>图源</button></div></div>
+<div id="mMap"><div id="sizing">
+<main id="canvas">
+<svg id="rays" viewBox="0 0 1920 1092" aria-hidden="true"></svg>
+<header>
+<div class="brand"><h1><em>统计学派</em>世界地图</h1><div class="era">1763 — 2006<small>STAT ATLAS</small></div></div>
+<nav id="filters" aria-label="按学派查看"><button data-school="all" aria-pressed="true"><b>全部人物</b></button><button class="F" data-school="F" aria-pressed="false"><b><i>●</i>频率派<small>08</small></b></button><button class="B" data-school="B" aria-pressed="false"><b><i>◆</i>贝叶斯派<small>07</small></b></button></nav>
+<div class="tools"><button data-compare><svg viewBox="0 0 24 24"><path d="M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zM12 7v14"/></svg>学派对照</button><button data-sources><svg viewBox="0 0 24 24"><path d="M4 3h13l3 3v15H4zM8 9h8m-8 4h8m-8 4h5"/></svg>资料与授权</button><button id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
+</header>
+<div id="mapWrap"><section id="map" aria-label="统计学家与贡献地点">
+<img id="basemap" alt="OpenStreetMap 全球海岸线，等地球投影" src="images/world.webp" draggable="false">
+<svg id="mapText" viewBox="0 0 1920 884" aria-hidden="true"></svg>
+<svg id="paths" viewBox="0 0 1920 884" aria-hidden="true"></svg><div id="pins"></div>
+</section></div>
+<div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button><button class="small" id="reset">全图</button><button class="small" data-region>欧洲详图</button></div>
+<div id="hint"><svg viewBox="0 0 21 25"><path d="M2 1L20 14L12 15L16 22L12 24L8 17L2 22Z"/></svg>点击人物读贡献，拖动查看放大后的地图</div>
+<div id="stamps"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><small>Natural Earth 湖泊与地形　/　Equal Earth 等地球投影</small></div>
+<div class="printTitle">按所列贡献归类，年份对应相关研究节点。<br>肖像来源、署名与许可见随附清单。</div>
+<footer><button id="start"><span class="play"></span>按年代读</button><div class="track" aria-label="人物年表，按事件顺序排列"></div></footer>
+<div id="posterbar"><div class="F"><strong>● 频率派</strong>如果重复做同一试验，推断方法的长期表现如何？</div><div class="B"><strong>◆ 贝叶斯派</strong>有了新数据，怎样结合先验知识更新判断？</div><small>头像为原照或历史肖像<br>1763 年图中为普赖斯</small></div>
+</main></div></div>
+<div id="mAttr" class="mobileOnly">左右滑动地图，或在下方按年代选人　·　<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>　/　Natural Earth　/　等地球投影</div>
+<section id="mobileList" class="mobileOnly"></section>
+<dialog id="sheet" aria-label="地图详情"><button id="close" aria-label="关闭">×</button><div id="content"></div></dialog>
+<script>
+const people=[
+  {
+    "id": "price",
+    "name": "普赖斯",
+    "en": "Richard Price",
+    "year": 1763,
+    "city": "伦敦",
+    "country": "英国",
+    "lat": 51.51,
+    "lon": -0.12,
+    "topic": "整理贝叶斯遗稿",
+    "body": "如果只知道试验成功和失败的次数，能推断成功概率落在某个区间的可能性吗？托马斯·贝叶斯为这个问题给出了解法。普赖斯整理并补充他的遗稿，1763 年论文在伦敦皇家学会宣读。",
+    "ref": "https://doi.org/10.1098/rstl.1763.0053",
+    "ref2": "https://academic.oup.com/jrssig/article/17/6/6/7038240",
+    "file": "price.jpg",
+    "creator": "Benjamin West · 威尔士国家图书馆藏",
+    "license": "公有领域",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dr_Richard_Price,_DD,_FRS_-_Benjamin_West_contrasted.jpg",
+    "note": "油画中的人是理查德·普赖斯。没有已确认的托马斯·贝叶斯传世肖像。",
+    "crop": [
+      660,
+      290,
+      1300
+    ],
+    "src": "price.jpg",
+    "school": "B",
+    "xy": [
+      959.577,
+      212.331
+    ],
+    "img": "images/price.png"
+  },
+  {
+    "id": "laplace",
+    "name": "拉普拉斯",
+    "en": "Pierre-Simon de Laplace",
+    "year": 1812,
+    "city": "巴黎",
+    "country": "法国",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "topic": "逆概率推断",
+    "body": "拉普拉斯在巴黎出版《概率的分析理论》，系统阐述如何从观测结果反推原因。结合各个原因原有的可能性和它们产生这份数据的概率，就能更新判断。",
+    "ref": "https://catalogue.bnf.fr/ark:/12148/cb35795753v",
+    "file": "laplace.jpg",
+    "creator": "Paulin Jean-Baptiste Guérin（据维基共享资源署名）",
+    "license": "公有领域",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Pierre-Simon_Laplace.jpg",
+    "note": "公版油画，非照片。维基共享资源另列 Madame Feytaud 的归属说法。",
+    "crop": [
+      78,
+      25,
+      370
+    ],
+    "src": "bayes\\laplace.jpg",
+    "school": "B",
+    "xy": [
+      968.471,
+      224.353
+    ],
+    "img": "images/laplace.png"
+  },
+  {
+    "id": "pearson",
+    "name": "卡尔·皮尔逊",
+    "en": "Karl Pearson",
+    "year": 1900,
+    "city": "伦敦",
+    "country": "英国",
+    "lat": 51.524,
+    "lon": -0.134,
+    "topic": "卡方拟合检验",
+    "body": "在伦敦大学学院任教时，皮尔逊提出了卡方拟合优度检验。把各类别的观测数和理论期望数逐一比较，就能判断总偏差是否大到难以用抽样波动解释。",
+    "ref": "https://doi.org/10.1080/14786440009463897",
+    "ref2": "https://mathshistory.st-andrews.ac.uk/Biographies/Pearson/",
+    "file": "pearson.jpg",
+    "creator": "1910 年照相凹版肖像，作者不详",
+    "license": "公有领域",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Karl_Pearson.jpg",
+    "note": "卡尔·皮尔逊与内曼的合作者埃贡·皮尔逊是父子。",
+    "crop": [
+      89,
+      80,
+      417
+    ],
+    "src": "pearson.jpg",
+    "school": "F",
+    "xy": [
+      959.528,
+      212.269
+    ],
+    "img": "images/pearson.png"
+  },
+  {
+    "id": "gosset",
+    "name": "戈塞特",
+    "en": "William Sealy Gosset",
+    "year": 1908,
+    "city": "都柏林",
+    "country": "爱尔兰",
+    "lat": 53.343,
+    "lon": -6.287,
+    "topic": "小样本 t 分布",
+    "body": "在都柏林的吉尼斯啤酒厂，戈塞特常常只能拿到少量样本。他以 Student 为笔名发表论文，研究从小样本估计总体均值时的不确定性，奠定了单样本 t 检验的基础。",
+    "ref": "https://doi.org/10.1093/biomet/6.1.1",
+    "ref2": "https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/",
+    "file": "../.cards-build/portraits/gosset.jpg",
+    "creator": "摄影者不详 · Wujaszek 上传，取自《Annals of Eugenics》讣文",
+    "license": "公有领域",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:William_Sealy_Gosset.jpg",
+    "note": "照片摄于 1908 年。",
+    "crop": [
+      268,
+      265,
+      1480
+    ],
+    "src": "..\\.cards-build\\portraits\\gosset.jpg",
+    "school": "F",
+    "xy": [
+      938.19,
+      204.273
+    ],
+    "img": "images/gosset.png"
+  },
+  {
+    "id": "fisher",
+    "name": "费舍尔",
+    "en": "Ronald Aylmer Fisher",
+    "year": 1925,
+    "city": "哈彭登",
+    "country": "英国",
+    "lat": 51.804,
+    "lon": -0.357,
+    "topic": "方差分析",
+    "body": "在哈彭登的洛桑试验站（Rothamsted）研究田间试验时，费舍尔把观测值的总变异分解到不同来源。1925 年，他在《研究工作者的统计方法》中介绍方差分析，让研究者能把处理间差异与随机波动相比较。",
+    "ref": "https://www.rothamsted.ac.uk/news/surprising-birthplace-modern-data-analysis-celebrates-100-years",
+    "ref2": "https://mathshistory.st-andrews.ac.uk/Biographies/Fisher/",
+    "file": "Fisher_1953.jpg",
+    "creator": "摄影者不详 · 阿德莱德大学 Barr Smith 图书馆特藏",
+    "license": "公有领域",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Fisher_1953.jpg",
+    "note": "照片摄于 1953 年。此处按方差分析归类。费舍尔的显著性检验与内曼的检验理论有重要区别。",
+    "crop": [
+      50,
+      60,
+      610
+    ],
+    "src": "Fisher_1953.jpg",
+    "school": "F",
+    "xy": [
+      958.745,
+      211.025
+    ],
+    "img": "images/fisher.png"
+  },
+  {
+    "id": "neyman",
+    "name": "内曼",
+    "en": "Jerzy Neyman",
+    "year": 1938,
+    "city": "伯克利",
+    "country": "美国",
+    "lat": 37.872,
+    "lon": -122.26,
+    "topic": "伯克利统计实验室",
+    "body": "1938 年，内曼抵达伯克利，随后创办统计实验室。早在 1933 年，他就与埃贡·皮尔逊提出，在限制误报率的前提下，寻找最有把握检出特定差异的检验。",
+    "ref": "https://statistics.berkeley.edu/about/history",
+    "ref2": "https://doi.org/10.1098/rsta.1933.0009",
+    "file": "neyman.jpg",
+    "creator": "Konrad Jacobs, Erlangen · © Mathematisches Forschungsinstitut Oberwolfach (MFO)",
+    "license": "CC BY-SA 2.0 DE",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jerzy_Neyman2.jpg",
+    "note": "1969 年摄于伯克利。图源为 MFO 第 3044 号照片。",
+    "cropRect": [
+      166,
+      192,
+      280,
+      280
+    ],
+    "src": "freq\\neyman.jpg",
+    "school": "F",
+    "xy": [
+      485.139,
+      277.958
+    ],
+    "img": "images/neyman.png"
+  },
+  {
+    "id": "rao",
+    "name": "拉奥",
+    "en": "C. R. Rao",
+    "year": 1945,
+    "city": "加尔各答",
+    "country": "印度",
+    "lat": 22.57,
+    "lon": 88.36,
+    "topic": "估计方差下界",
+    "body": "同样大小的样本，能把参数估计得多准？拉奥在 1945 年证明，在一定条件下，无偏估计量的方差存在下界。样本提供的费舍尔信息越多，这个下界就越低。",
+    "ref": "https://statprize.org/2023/04/01/eminent-statistician-c-r-rao-awarded-2023-international-prize-in-statistics/",
+    "ref2": "https://mathshistory.st-andrews.ac.uk/Biographies/Rao/",
+    "file": "rao.jpg",
+    "creator": "Prateek Karandikar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Calyampudi_Radhakrishna_Rao_at_ISI_Chennai.JPG",
+    "note": "2012 年摄于印度统计研究所金奈校区。原作提供多种许可，此处选用 CC BY-SA 4.0。",
+    "cropRect": [
+      450,
+      246,
+      620,
+      620
+    ],
+    "src": "freq\\rao.jpg",
+    "school": "F",
+    "xy": [
+      1328.185,
+      360.256
+    ],
+    "img": "images/rao.png"
+  },
+  {
+    "id": "akaike",
+    "name": "赤池弘次",
+    "en": "Hirotugu Akaike",
+    "year": 1980,
+    "city": "东京",
+    "country": "日本",
+    "lat": 35.6762,
+    "lon": 139.7099,
+    "topic": "模型选择 ABIC",
+    "body": "赤池弘次提出赤池贝叶斯信息准则（ABIC），用边际似然和复杂度惩罚来比较模型。例如，分析时间序列时，可借此选择趋势曲线的平滑程度。",
+    "ref": "https://doi.org/10.1007/BF02888350",
+    "file": "akaike.jpg",
+    "creator": "The Institute of Statistical Mathematics",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Akaike.jpg",
+    "note": "此处按 ABIC 的贡献归类。它有别于赤池信息准则 AIC 和施瓦茨的 BIC。",
+    "crop": [
+      51,
+      22,
+      286
+    ],
+    "src": "bayes\\akaike.jpg",
+    "school": "B",
+    "xy": [
+      1509.457,
+      289.302
+    ],
+    "img": "images/akaike.png"
+  },
+  {
+    "id": "pearl",
+    "name": "珀尔",
+    "en": "Judea Pearl",
+    "year": 1985,
+    "city": "洛杉矶",
+    "country": "美国",
+    "lat": 34.0689,
+    "lon": -118.4452,
+    "topic": "贝叶斯网络",
+    "body": "珀尔在加州大学洛杉矶分校的报告中，用有向无环图表示变量之间的条件依赖关系。他展示了新证据如何沿网络传播，改变对其他变量的概率判断。",
+    "ref": "https://ftp.cs.ucla.edu/tech-report/198_-reports/850021.pdf",
+    "file": "pearl.jpg",
+    "creator": "Better Than Bacon",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Judea_Pearl_at_NIPS_2013_(11781981594).jpg",
+    "note": "照片摄于 2013 年 NIPS 会议。",
+    "crop": [
+      641,
+      565,
+      715
+    ],
+    "src": "bayes\\pearl.jpg",
+    "school": "B",
+    "xy": [
+      490.144,
+      297.719
+    ],
+    "img": "images/pearl.png"
+  },
+  {
+    "id": "reid",
+    "name": "南希·里德",
+    "en": "Nancy Reid",
+    "year": 1987,
+    "city": "多伦多",
+    "country": "加拿大",
+    "lat": 43.66,
+    "lon": -79.4,
+    "topic": "近似条件推断",
+    "body": "估计一种处理的效果时，个体差异的大小也可能未知。里德与戴维·考克斯研究怎样让目标参数和干扰参数在统计上正交，从而减轻后者对推断的影响。",
+    "ref": "https://doi.org/10.1111/j.2517-6161.1987.tb01422.x",
+    "ref2": "https://ssc.ca/en/awards/2013/nancy-reid-distinguished-service-award-2013",
+    "file": "reid.jpg",
+    "creator": "© The Royal Society · 摄影 Debbie Rowe · Commons 上传 Duncan.Hull",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Nancy_Reid_Royal_Society.jpg",
+    "note": "2018 年摄于伦敦英国皇家学会。按图片说明中英国皇家学会的 CC BY-SA 3.0 授权署名。",
+    "cropRect": [
+      106,
+      50,
+      346,
+      346
+    ],
+    "src": "freq\\reid.jpg",
+    "school": "F",
+    "xy": [
+      662.82,
+      249.002
+    ],
+    "img": "images/reid.png"
+  },
+  {
+    "id": "spiegelhalter",
+    "name": "斯皮格尔哈尔特",
+    "en": "David Spiegelhalter",
+    "year": 1989,
+    "city": "剑桥",
+    "country": "英国",
+    "lat": 52.2053,
+    "lon": 0.1218,
+    "topic": "贝叶斯软件 BUGS",
+    "body": "斯皮格尔哈尔特与同事在剑桥启动 BUGS 项目。研究者写出变量之间的概率关系，软件即可用吉布斯抽样等方法近似后验分布，省去为每个模型单独编写抽样程序的工作。",
+    "ref": "https://www.cs.tufts.edu/~nr/cs257/archive/david-spiegelhalter/bugs-critique.pdf",
+    "file": "spiegelhalter.jpg",
+    "creator": "© Paul Clarke · www.paulclarke.com",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_David_Spiegelhalter.jpg",
+    "note": "照片摄于 2020 年。",
+    "crop": [
+      250,
+      0,
+      575
+    ],
+    "src": "bayes\\spiegelhalter.jpg",
+    "school": "B",
+    "xy": [
+      960.427,
+      209.25
+    ],
+    "img": "images/spiegelhalter.png"
+  },
+  {
+    "id": "benjamini",
+    "name": "本杰明尼",
+    "en": "Yoav Benjamini",
+    "year": 1995,
+    "city": "特拉维夫",
+    "country": "以色列",
+    "lat": 32.11,
+    "lon": 34.805,
+    "topic": "控制错误发现率",
+    "body": "一次检验上千个基因，每次都可能误报。本杰明尼与霍赫贝格提出 BH 方法，在检验相互独立等条件下，控制所有被判为显著的结果中误报比例的期望值。",
+    "ref": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+    "ref2": "https://cris.tau.ac.il/en/publications/controlling-the-false-discovery-rate-a-practical-and-powerful-app-2/",
+    "file": "benjamini.jpg",
+    "creator": "ayeletb",
+    "license": "CC BY-SA 1.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Yoav_Benjamini.jpg",
+    "note": "2011 年照片。",
+    "cropRect": [
+      89,
+      35,
+      745,
+      745
+    ],
+    "src": "freq\\benjamini.jpg",
+    "school": "F",
+    "xy": [
+      1099.441,
+      308.097
+    ],
+    "img": "images/benjamini.png"
+  },
+  {
+    "id": "anderson",
+    "name": "安德森",
+    "en": "Marti J. Anderson",
+    "year": 2001,
+    "city": "悉尼",
+    "country": "澳大利亚",
+    "lat": -33.887,
+    "lon": 151.187,
+    "topic": "置换多元方差分析",
+    "body": "安德森提出置换多元方差分析（PERMANOVA）。例如，要检验不同生境的物种组成是否有差异，可以先计算样地之间的距离，再按实验设计置换分组，判断观察到的组间差异有多罕见。",
+    "ref": "https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x",
+    "file": "anderson.jpg",
+    "creator": "Jane Ussher / Massey University Press",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Marti_Anderson_%E2%80%A2_Jane_Ussher_%E2%80%A2_Rangahau_2018_(cropped).jpg",
+    "note": "取论文第一署名单位悉尼大学所在地。该文另列奥克兰大学为作者当时的通讯地址。照片为《Rangahau》2018 年版裁剪图。",
+    "crop": [
+      67,
+      76,
+      1024
+    ],
+    "src": "bayes/anderson.jpg",
+    "school": "F",
+    "xy": [
+      1560.307,
+      681.323
+    ],
+    "img": "images/anderson.png"
+  },
+  {
+    "id": "speed",
+    "name": "斯皮德",
+    "en": "Terry Speed",
+    "year": 2002,
+    "city": "墨尔本",
+    "country": "澳大利亚",
+    "lat": -37.798,
+    "lon": 144.956,
+    "topic": "经验贝叶斯排序",
+    "body": "在重复次数很少的芯片实验里，哪些基因最值得继续研究？斯皮德与英格丽德·伦斯泰特汇集所有基因的信息，估计每个基因差异表达的对数后验比值，用它给候选基因排序。",
+    "ref": "https://www3.stat.sinica.edu.tw/statistica/oldpdf/A12n12.pdf",
+    "ref2": "https://www3.stat.sinica.edu.tw/statistica/j12n1/j12n12/j12n12.htm",
+    "file": "speed.jpg",
+    "creator": "Czesia Markiewicz, Walter and Eliza Hall Institute",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Terry_Speed_2.jpg",
+    "note": "照片摄于 2012 年。论文列有墨尔本和伯克利两个单位。此处按经验贝叶斯方法归类。",
+    "cropRect": [
+      735,
+      225,
+      1470,
+      1470
+    ],
+    "src": "south\\speed.jpg",
+    "school": "B",
+    "xy": [
+      1523.258,
+      701.663
+    ],
+    "img": "images/speed.png"
+  },
+  {
+    "id": "gelman",
+    "name": "格尔曼",
+    "en": "Andrew Gelman",
+    "year": 2006,
+    "city": "纽约",
+    "country": "美国",
+    "lat": 40.8075,
+    "lon": -73.9626,
+    "topic": "分层模型的先验",
+    "body": "比较多个群组时，如果群组很少，先验的选择可能显著影响估计。格尔曼建议用半 t 分布为组间标准差设置弱信息先验，让模型容纳较大的组间差异。",
+    "ref": "https://stat.columbia.edu/~gelman/research/published/taumain.pdf",
+    "file": "gelman.jpg",
+    "creator": "Schutz",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Andrew_Gelman_2012.jpg",
+    "note": "照片摄于 2012 年。",
+    "crop": [
+      0,
+      70,
+      2540
+    ],
+    "src": "bayes\\gelman.jpg",
+    "school": "B",
+    "xy": [
+      677.859,
+      263.091
+    ],
+    "img": "images/gelman.png"
+  }
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const atlasNav=$('#atlas-nav');
+if(new URLSearchParams(location.search).get('lang')==='en'){
+ atlasNav.lang='en';
+ atlasNav.setAttribute('aria-label','Statistics sections');
+ atlasNav.innerHTML='<a href="../../en/statistics/">← Statistics Universe</a><span aria-current="page">Map</span><a href="../../en/games/">Games</a>';
+}
+const locations={
+ neyman:[190,111,'378,278 248,165'],reid:[499,94,'594,249 512,150'],gosset:[805,87,'897,204 817,142'],fisher:[1091,87,'946,169 1021,127'],spiegelhalter:[1402,90,'1004,174 1245,174 1300,126'],akaike:[1732,118,'1614,289 1712,154'],
+ pearl:[202,344,'327,298 284,335'],gelman:[390,552,'625,343 604,445 449,524'],price:[767,391,'862,284 825,335'],pearson:[1308,244,'1029,212 1110,244'],laplace:[947,594,'966,295 955,523'],
+ benjamini:[1210,458,'1099,354 1142,412'],rao:[1733,423,'1460,360 1531,422'],anderson:[1731,658,'1612,681'],speed:[1272,743,'1424,702 1388,739']
+};
+let school='all',current=null,scale=1,zoom=1,offset=[0,0],mobile=false,drag=null,suppressClick=false;
+const active=()=>people.filter(d=>school==='all'||d.school===school);
+const profiles=Object.fromEntries(people.map(p=>[p.id,p]));
+const schoolName=p=>p.school==='F'?'频率派':'贝叶斯派';
+const link=(url,label)=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${label} ↗</a>`;
+const title=p=>`${p.name} · ${p.year} 年 · ${p.city} · ${p.topic}`;
+const portrait=p=>`<img draggable="false" src="${p.img}" alt="${p.name}">`;
+let initialSeed=339;
+function random(){return ((initialSeed=initialSeed*16807%2147483647)-1)/2147483646}
+function atmosphere(){
+ let edge='';
+ for(let j=0;j<280;j++){
+ const deg=random()*2*Math.PI,a=1220+random()*150,b=660+random()*490,x=Math.cos(deg),y=Math.sin(deg),width=1+random()*6;
+ edge+=`<path d="M${960+a*x},${546+.58*a*y}l${width*y},${-width*x}L${960+b*x},${546+.58*b*y}Z" fill="${j%5===0?'#9274f9':'#05041c'}" opacity="${.1+random()*.4}"/>`;
+ }
+ for(let j=0;j<100;j++){
+ const x=random()*1920,y=random()*870+110,r=6+random()*15;
+ edge+=`<path transform="translate(${x} ${y}) scale(${r/15}) skewX(-10)" fill="${j%6?'#b8abff':'#ffdd52'}" opacity="${.48+random()*.52}" d="M0 -17Q1 0 12 0Q1 1 0 17Q-1 1-12 0Q-1 -1 0 -17Z"/>`
+ }
+ $('#rays').innerHTML=edge;
+ $('#mapText').innerHTML=[[479,218,'北美洲'],[675,606,'南美洲'],[1124,576,'非洲'],[1383,337,'亚洲'],[1031,277,'欧洲'],[1503,612,'大洋洲'],[894,847,'南极洲'],[362,447,'PACIFIC'],[881,720,'ATLANTIC'],[1300,569,'INDIAN']].map(([x,y,t])=>`<text x="${x}" y="${y}" ${/[A-Z]/.test(t)?'class="ocean"':''}>${t}</text>`).join('');
+}
+function render(){
+ let paths='',pins='',timeline='',mobilelist='';
+ for(const p of active()){
+ const [x,y,route]=locations[p.id],[u,v]=p.xy,schoolIcon=p.school==='F'?'●':'◆',connect=`${u},${v} ${route} ${x-52},${y+14}`;
+ paths+=`<g data-id="${p.id}" class="${p.school}"><polyline class="under" points="${connect}"/><polyline class="over" points="${connect}"/>
+ <g transform="translate(${u} ${v})"><circle r="11" fill="none" stroke="var(--a)" stroke-width="1.5"/><path class="mark" fill="var(--a)" stroke="#11091e" stroke-width="3" d="${p.school==='F'?'M-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0':'M0 -10L10 0 0 10 -10 0Z'}"/><circle r="2" fill="#190d2d"/></g></g>`;
+ pins+=`<button data-id="${p.id}" class="cardpin ${p.school}" style="left:${x}px;top:${y}px" aria-label="${schoolName(p)}，${title(p)}">
+ <span class="unit"><span class="photo">${portrait(p)}<span class="sigil ${p.school}" aria-hidden="true">${schoolIcon}</span></span>
+ <span class="label"><strong class="ribbon ${p.name.length>5?'long':''}">${p.name}</strong><span class="town"><b>${p.year}</b>${p.city}</span><span class="caption ${p.topic.length>7?'long':''}">${p.topic}</span></span></span></button>`;
+ timeline+=`<button class="${p.school}" data-id="${p.id}" title="${title(p)}" aria-label="${title(p)}"><i></i>${p.year}</button>`;
+ mobilelist+=`<button data-id="${p.id}" class="line ${p.school}">${portrait(p)}<span><strong><b>${p.year}</b>${p.name}</strong><small>${p.city} · ${p.topic}</small></span><i>›</i></button>`;
+ }
+ $('#paths').innerHTML=paths;$('#pins').innerHTML=pins;$('.track').innerHTML=timeline;$('#mobileList').innerHTML=mobilelist;
+ $$('[data-school]').forEach(b=>{const chosen=school===b.dataset.school;b.setAttribute('aria-pressed',chosen);b.classList.toggle('on',chosen)});
+ $$('button[data-id]').forEach(b=>{
+ b.onclick=()=>{if(!suppressClick)profile(b.dataset.id)};
+ b.onpointerenter=()=>highlight(b.dataset.id);b.onfocus=()=>highlight(b.dataset.id);b.onpointerleave=b.onblur=()=>highlight(null);
+ });
+}
+function highlight(id){
+ $$('.hot').forEach(e=>e.classList.remove('hot'));
+ if(!id)return;
+ $$(`[data-id="${id}"]`).forEach(e=>e.classList.add('hot'));
+ const node=$(`#paths [data-id="${id}"]`);if(node)node.parentNode.append(node);
+}
+const box=$('#sheet');
+function present(html){
+ $('#content').innerHTML=html;
+ if(!box.open)box.showModal();
+ box.scrollTop=0;$('#close').focus({preventScroll:true});
+}
+function profile(id){
+ const p=profiles[id],A=active(),i=A.indexOf(p);
+ if(i===-1)return;
+ current=id;highlight(id);
+ const osm=`https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=11/${p.lat}/${p.lon}`;
+ const detail=p.id==='price'?'贝叶斯与普赖斯的逆概率问题':p.topic;
+ const text=`<div class="${p.school}"><div class="feature">${portrait(p)}
+ <div><div class="kicker">${schoolName(p)}　/　${p.year} 年</div><h2>${p.name}</h2><small>${p.en}</small><span class="where">${link(osm,p.country+' · '+p.city)}</span></div></div>
+ <div class="copy"><h3>${detail}</h3><p>${p.body}</p>
+ <div class="cite">${link(p.ref,'贡献资料')}${p.ref2?link(p.ref2,'延伸阅读'):''}${link(p.source,'肖像原图')}${link(p.licenseUrl,p.license)}<br>${p.creator} · 已裁切去背<br>${p.note||''}</div>
+ <div class="next"><button id="back" aria-label="上一位">← 上一位</button><span>${i+1} / ${A.length}</span><button id="forward" aria-label="下一位">下一位 →</button></div></div></div>`;
+ present(text);
+ $('#back').onclick=()=>profile(A[(i+A.length-1)%A.length].id);$('#forward').onclick=()=>profile(A[(i+1)%A.length].id);
+}
+function compare(){
+ current=null;
+ present(`<div class="notes"><h2>同一批种子，两种推断</h2><p>随机抽取 10 粒种子，在相同条件下有 8 粒发芽。假设每粒种子独立发芽，发芽概率都为 <i>p</i>。怎样描述对 <i>p</i> 的不确定性？</p>
+ <div class="pair F"><h3>●　频率派</h3><p>把 <i>p</i> 看作固定的未知量。用这组数据得到的 95% Wilson 置信区间约为 <b>0.49 到 0.94</b>。95% 描述的是反复抽样并按同一规则构造区间时的目标覆盖率，实际覆盖率会随 <i>p</i> 而变化。</p></div>
+ <div class="pair B"><h3>◆　贝叶斯派</h3><p>若先用均匀分布 Beta(1, 1) 描述对 <i>p</i> 的认识，观察到 8 次成功、2 次失败后，后验分布为 Beta(9, 3)。在这些假设下，<i>p</i> 落入约 <b>0.48 到 0.94</b> 的等尾可信区间的后验概率为 95%。换用别的先验，区间可能改变。</p></div>
+ <p>两个区间很接近，但 95% 各自描述的对象不同。地图按所列工作的推断思路归类，一位学者也可能对两种方法都有贡献。</p></div>`);
+}
+function sources(){
+ current=null;
+ present(`<article class="notes"><h2>资料与授权</h2>
+ <p>每个点标出代表性工作所关联的城市。年份可能对应论文、著作、项目启动或任职节点。地名按现今通称标注，年表按事件顺序等距排列。学派颜色只说明此项工作的归类。</p>
+ <p>1763 年的条目标出整理贝叶斯遗稿的普赖斯。${link('https://academic.oup.com/jrssig/article/17/6/6/7038240','史料说明')}指出，尚无经确认的贝叶斯肖像。</p>
+ <p>© ${link('https://www.openstreetmap.org/copyright','OpenStreetMap contributors')}。${link('https://osmdata.openstreetmap.de/data/land-polygons.html','OSM 全球简化陆地多边形')}，2026 年 12 月 24 日，${link('https://opendatacommons.org/licenses/odbl/1-0/','ODbL 1.0')}。地图由矢量数据和 ${link('https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/','Natural Earth 地形晕渲')}及 <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-lakes-reservoirs/" target="_blank" rel="noopener">湖泊资料 ↗</a>合成。海岸线、地形与城市坐标统一转换至 ${link('https://equalearth.shadedrelief.com/equal-earth-projection.html','Equal Earth 等积投影')}，适用于课堂世界尺度概览。</p>
+ <p>肖像按各自许可使用。原图经裁切、缩放和去背，保留原图中的人物外貌。每张去背图沿用所列原许可，公有领域肖像按来源页标识。点击各项可查看原图、许可和贡献出处。</p>
+ <ol>${people.map(p=>`<li class="${p.school}"><b>${p.name} · ${p.en}</b><small>${p.creator}　${link(p.source,'原图')}　${link(p.licenseUrl,p.license)}　${link(p.ref,'史料')}${p.ref2?'　'+link(p.ref2,'补充'):''}</small><small>${p.note}</small></li>`).join('')}</ol></article>`);
+}
+$('#close').onclick=()=>box.close();box.onclose=()=>{current=null;highlight(null)};
+box.onclick=e=>{if(e.target===box){let r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
+document.addEventListener('keydown',e=>{if(box.open&&current&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();$(e.key==='ArrowLeft'?'#back':'#forward').click()}});
+$$('[data-compare]').forEach(e=>e.onclick=compare);$$('[data-sources]').forEach(e=>e.onclick=sources);
+$$('[data-school]').forEach(e=>e.onclick=()=>{school=e.dataset.school;render();reset()});
+$('#start').onclick=()=>profile(active()[0].id);
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{present('<div class="notes"><h2>全屏查看</h2><p>当前浏览器未允许页面进入全屏。可以在电脑上按 F11 全屏查看。</p></div>')}};
+function place(){
+ const d=zoom-1;offset=[Math.max(-1920*d,Math.min(0,offset[0])),Math.max(-884*d,Math.min(0,offset[1]))];
+ $('#map').style.transform=`translate(${offset[0]}px,${offset[1]}px) scale(${zoom})`;
+ $('#map').style.cursor=zoom>1?'grab':'default';$('#plus').disabled=zoom>=3;$('#minus').disabled=zoom===1;
+}
+function change(mult,x=960,y=442){let z=Math.min(3,Math.max(1,mult*zoom));offset=[x-(x-offset[0])*z/zoom,y-(y-offset[1])*z/zoom];zoom=z;place()}
+function reset(){zoom=1;offset=[0,0];place()}
+$('#plus').onclick=()=>change(1.4);$('#minus').onclick=()=>change(1/1.4);$('#reset').onclick=reset;
+const wrap=$('#mapWrap');
+wrap.onwheel=e=>{if(mobile||e.ctrlKey)return;e.preventDefault();const r=wrap.getBoundingClientRect();change(e.deltaY<0?1.18:1/1.18,(e.clientX-r.x)/scale,(e.clientY-r.y)/scale)};
+wrap.addEventListener('pointerdown',e=>{if(zoom>1&&e.button===0){drag=[e.clientX,e.clientY,...offset];suppressClick=false}});
+wrap.addEventListener('pointermove',e=>{if(!drag)return;let dx=(e.clientX-drag[0])/scale,dy=(e.clientY-drag[1])/scale;if(Math.abs(dx)+Math.abs(dy)>5){suppressClick=true;wrap.setPointerCapture(e.pointerId);offset=[drag[2]+dx,drag[3]+dy];place()}});
+for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,()=>{drag=null;setTimeout(()=>suppressClick=false,0)});
+function fit(){
+ const width=document.documentElement.clientWidth;
+ mobile=width<1000;
+ scale=mobile?Math.max(width/1920,.51):Math.min(width/1920,Math.max(.45,(innerHeight-atlasNav.offsetHeight)/1092));
+ const frame=$('#sizing');
+ frame.style.height=(mobile?884:1092)*scale+'px';
+ frame.style.width=mobile?'100%':Math.floor(1920*scale)+'px';
+ $('#canvas').style.transform=`scale(${scale})`;
+ if(mobile){reset();frame.scrollLeft=(1920*scale-width)/2;frame.scrollTop=0}
+}
+window.addEventListener('resize',fit);
+document.addEventListener('fullscreenchange',fit);
+atmosphere();render();fit();reset();
+
+const localXY={"fisher":[517.5,256.5],"gosset":[255.1,144.5],"pearson":[527.4,276.5],"price":[528,277.5],"laplace":[637.4,460.9],"spiegelhalter":[538.7,227.7]},localMap="images/europe.webp";
+function region(){
+ current=null;
+ const sites=Object.entries(localXY).sort(([a],[b])=>profiles[a].year-profiles[b].year);
+ const caption={price:[365,372,'伦敦'],pearson:[680,328,'伦敦'],spiegelhalter:[681,135,'剑桥'],fisher:[372,234,'哈彭登'],gosset:[126,94,'都柏林'],laplace:[471,482,'巴黎']};
+ const lines=sites.map(([id,[x,y]])=>{
+ let d=profiles[id],[cx,cy,ct]=caption[id],w=id==='spiegelhalter'?237:202;
+ return `<g class="${d.school}" data-regionid="${id}" style="cursor:pointer"><path d="M${cx} ${cy}L${x} ${y}" stroke="#120a25" stroke-width="6"/><path d="M${cx} ${cy}L${x} ${y}" stroke="var(--a)" stroke-width="3"/>
+ <rect x="${cx-w/2}" y="${cy-34}" width="${w}" height="69" fill="#150e2b" stroke="var(--a)" stroke-width="2"/>
+ <text x="${cx}" y="${cy-5}" fill="var(--a)" font-size="22" font-weight="bold">${d.year} · ${ct}</text><text x="${cx}" y="${cy+23}" font-size="22" fill="#fff8df">${d.name}</text></g>`;
+ }).join('');
+ const marks=sites.map(([id,[x,y]])=>id==='price'?'':`<circle class="${profiles[id].school}" cx="${x}" cy="${y}" r="7" fill="${id==='pearson'?'url(#both)':'var(--a)'}" stroke="#140c24" stroke-width="2"/>`).join('');
+ present(`<div class="notes"><h2>欧洲详图</h2><p class="mini">伦敦的两个条目共用一个双色标记。点击年份或下方头像读人物资料。</p><svg class="region" viewBox="0 0 810 555" text-anchor="middle" aria-label="都柏林、哈彭登、剑桥、伦敦和巴黎"><defs><linearGradient id="both"><stop offset=".5" stop-color="#ff76b2"/><stop offset=".5" stop-color="#4bf6dc"/></linearGradient></defs><image width="810" height="555" href="${localMap}"/><g font-size="21" letter-spacing="5" fill="#cec8f0"><text x="145" y="229">爱尔兰</text><text x="420" y="110">英国</text><text x="713" y="495">法国</text><text x="679" y="232">北海</text></g>${lines}${marks}</svg><div class="mapSource">${link('https://www.openstreetmap.org/copyright','© OpenStreetMap contributors')}　·　Web Mercator</div>
+ <div class="cityList">${sites.map(([id])=>{let p=profiles[id];return `<button class="${p.school}" data-regionid="${id}">${portrait(p)}<span>${p.year}　${p.city}<small>${p.name}</small></span></button>`}).join('')}</div></div>`);
+ $$('[data-regionid]').forEach(el=>el.onclick=()=>{let id=el.dataset.regionid;if(!active().includes(profiles[id])){school='all';render()}profile(id)});
+}
+$$('[data-region]').forEach(el=>el.onclick=region);
+
+</script></body></html>

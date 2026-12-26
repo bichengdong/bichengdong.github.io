@@ -1,6 +1,5 @@
 {% assign game_url = '/games/biostatistics/' | relative_url %}
 {% if page.lang == 'en' %}{% assign game_url = game_url | append: '?lang=en' %}{% endif %}
-<link rel="stylesheet" href="{{ '/assets/games.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <section class="game-feature" lang="{{ page.lang }}" aria-labelledby="game-title">
   <div class="game-intro">
     <p class="game-meta">{{ page.game_meta }}</p>
@@ -13,8 +12,6 @@
     </div>
   </div>
   <a class="game-deck" href="{{ game_url }}" aria-label="{{ page.browse }}">
-    <img src="{{ '/assets/images/games/galton.png' | relative_url }}" width="339" height="472" alt="">
-    <img src="{{ '/assets/images/games/gosset.png' | relative_url }}" width="339" height="472" alt="">
-    <img src="{{ '/assets/images/games/spearman.png' | relative_url }}" width="339" height="472" alt="">
+    {% include game-deck.html %}
   </a>
 </section>

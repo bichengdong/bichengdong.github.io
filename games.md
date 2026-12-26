@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: statistics
+nav_parent: statistics
 title: 游戏
 permalink: /games/
 lang: zh

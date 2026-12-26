@@ -1,5 +1,6 @@
 ---
-layout: page
+layout: statistics
+nav_parent: statistics
 title: Games
 permalink: /en/games/
 lang: en

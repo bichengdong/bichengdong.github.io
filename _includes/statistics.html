@@ -1,0 +1,35 @@
+{% assign atlas = '/statistics/map/' | relative_url %}
+{% assign games = '/games/' | relative_url %}
+{% assign quiz = '/games/biostatistics/' | relative_url %}
+{% if page.lang == 'en' %}
+  {% assign atlas = atlas | append: '?lang=en' %}
+  {% assign games = '/en/games/' | relative_url %}
+  {% assign quiz = quiz | append: '?lang=en' %}
+{% endif %}
+<div class="statistics-directory">
+  <section aria-labelledby="atlas-title">
+    <a class="statistics-cover" href="{{ atlas }}" aria-label="{{ page.map_action }}">
+      <img src="{{ '/assets/statistics/atlas.jpg' | relative_url }}" width="1600" height="910" alt="">
+    </a>
+    <p class="statistics-meta">{{ page.map_meta }}</p>
+    <h2 id="atlas-title"><a href="{{ atlas }}">{{ page.map_title }}</a></h2>
+    <p>{{ page.map_intro }}</p>
+    <div class="statistics-actions">
+      <a href="{{ atlas }}">{{ page.map_action }} <span aria-hidden="true">→</span></a>
+      <a download href="{{ '/assets/statistics/statistical-schools.zip' | relative_url }}">{{ page.map_download }} <small>(ZIP, 12 MB)</small></a>
+    </div>
+  </section>
+  <section aria-labelledby="showdown-title">
+    <a class="statistics-cover" href="{{ games }}" aria-label="{{ page.game_action }}">
+      <span class="game-deck">{% include game-deck.html %}</span>
+    </a>
+    <p class="statistics-meta">{{ page.game_meta }}</p>
+    <h2 id="showdown-title"><a href="{{ games }}">{{ page.game_title }}</a></h2>
+    <p>{{ page.game_intro }}</p>
+    <div class="statistics-actions">
+      <a href="{{ games }}">{{ page.game_action }} <span aria-hidden="true">→</span></a>
+      <a href="{{ quiz }}#challenge">{{ page.game_quiz }}</a>
+    </div>
+  </section>
+</div>
+<p class="statistics-credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Natural Earth · <a href="{{ '/assets/statistics/credits.txt' | relative_url }}">{{ page.map_credits }}</a></p>

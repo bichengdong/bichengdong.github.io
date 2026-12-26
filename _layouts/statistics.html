@@ -1,0 +1,20 @@
+---
+layout: page
+---
+{% assign stats_root = '/statistics/' %}
+{% assign stats_atlas = '/statistics/map/' %}
+{% assign stats_games = '/games/' %}
+{% if page.lang == 'en' %}
+  {% assign stats_root = '/en/statistics/' %}
+  {% assign stats_atlas = '/statistics/map/?lang=en' %}
+  {% assign stats_games = '/en/games/' %}
+{% endif %}
+{% assign version = site.time | date: '%s' %}
+<link rel="stylesheet" href="{{ '/assets/statistics.css' | relative_url }}?v={{ version }}">
+<link rel="stylesheet" href="{{ '/assets/games.css' | relative_url }}?v={{ version }}">
+<nav class="statistics-nav" aria-label="{% if page.lang == 'en' %}Statistics sections{% else %}统计宇宙导航{% endif %}">
+  <a class="statistics-home" href="{{ stats_root | relative_url }}"{% if page.url == stats_root %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Statistics Universe{% else %}统计宇宙{% endif %}</a>
+  <a href="{{ stats_atlas | relative_url }}">{% if page.lang == 'en' %}Map{% else %}统计地图{% endif %}</a>
+  <a href="{{ stats_games | relative_url }}"{% if page.url == stats_games %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Games{% else %}游戏{% endif %}</a>
+</nav>
+{{ content }}

@@ -1,0 +1,187 @@
+﻿统计学派世界地图　｜　1763—2006
+
+双击“统计学派世界地图.html”即可离线查看。点击人物或年份查看贡献，使用左右方向键切换人物，按 Esc 返回。地图左下方有欧洲详图。手机上可滑动地图或按年份选人。外部文献、图源和城市街道图需要联网。
+课堂展示也可使用 3840 × 2184 的 PNG 海报，分享或印发时请随附这份署名文件。
+
+读图方法
+
+● 频率派　用重复抽样下的长期表现评价推断方法。
+◆ 贝叶斯派　通过似然和先验推得后验分布，更新对未知量的认识。
+
+按本图所列工作归类，人物可能对多种方法都有贡献。每个城市对应一个代表性工作地点、机构所在地或论文宣读、出版地。日期是相关研究节点，和照片拍摄日期可以不同。年表依事件排序，不表示实际时间间隔。
+1763 年的肖像为理查德·普赖斯，他整理并补充了托马斯·贝叶斯的遗稿。尚无已确认的贝叶斯传世肖像，详见 https://academic.oup.com/jrssig/article/17/6/6/7038240
+
+地图资料
+
+© OpenStreetMap contributors　https://www.openstreetmap.org/copyright
+OSM 全球陆地多边形数据，2026-12-24，源数据许可 ODbL 1.0
+https://osmdata.openstreetmap.de/data/land-polygons.html
+https://opendatacommons.org/licenses/odbl/1-0/
+Natural Earth 湖泊和基于高程的地形晕渲，公有领域
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-lakes-reservoirs/
+https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/
+世界图使用 Equal Earth 等积投影，欧洲详图使用 Web Mercator 投影。城市标记不代表精确的建筑位置。地形配色为课堂展示设计。
+https://equalearth.shadedrelief.com/equal-earth-projection.html
+
+人物与肖像许可
+
+所有图像均经裁切、去背和缩放。未替换面孔或更改人物风格。各透明头像、图中的肖像部分沿用下列各自原许可。公有领域按所列图源标识。再用时请一并保留作者、来源、许可、修改说明，按相应分享要求分发。图源及作者未对本作品作背书。
+
+01_普赖斯.png　｜　Richard Price　｜　贝叶斯派
+1763 年　英国 · 伦敦　整理贝叶斯遗稿
+如果只知道试验成功和失败的次数，能推断成功概率落在某个区间的可能性吗？托马斯·贝叶斯为这个问题给出了解法。普赖斯整理并补充他的遗稿，1763 年论文在伦敦皇家学会宣读。
+油画中的人是理查德·普赖斯。没有已确认的托马斯·贝叶斯传世肖像。
+署名　Benjamin West · 威尔士国家图书馆藏
+图源　https://commons.wikimedia.org/wiki/File:Dr_Richard_Price,_DD,_FRS_-_Benjamin_West_contrasted.jpg
+许可　公有领域　https://creativecommons.org/publicdomain/mark/1.0/
+史料　https://doi.org/10.1098/rstl.1763.0053
+补充　https://academic.oup.com/jrssig/article/17/6/6/7038240
+地点　https://www.openstreetmap.org/?mlat=51.51&mlon=-0.12#map=11/51.51/-0.12
+
+02_拉普拉斯.png　｜　Pierre-Simon de Laplace　｜　贝叶斯派
+1812 年　法国 · 巴黎　逆概率推断
+拉普拉斯在巴黎出版《概率的分析理论》，系统阐述如何从观测结果反推原因。结合各个原因原有的可能性和它们产生这份数据的概率，就能更新判断。
+公版油画，非照片。维基共享资源另列 Madame Feytaud 的归属说法。
+署名　Paulin Jean-Baptiste Guérin（据维基共享资源署名）
+图源　https://commons.wikimedia.org/wiki/File:Pierre-Simon_Laplace.jpg
+许可　公有领域　https://creativecommons.org/publicdomain/mark/1.0/
+史料　https://catalogue.bnf.fr/ark:/12148/cb35795753v
+地点　https://www.openstreetmap.org/?mlat=48.8566&mlon=2.3522#map=11/48.8566/2.3522
+
+03_卡尔·皮尔逊.png　｜　Karl Pearson　｜　频率派
+1900 年　英国 · 伦敦　卡方拟合检验
+在伦敦大学学院任教时，皮尔逊提出了卡方拟合优度检验。把各类别的观测数和理论期望数逐一比较，就能判断总偏差是否大到难以用抽样波动解释。
+卡尔·皮尔逊与内曼的合作者埃贡·皮尔逊是父子。
+署名　1910 年照相凹版肖像，作者不详
+图源　https://commons.wikimedia.org/wiki/File:Karl_Pearson.jpg
+许可　公有领域　https://creativecommons.org/publicdomain/mark/1.0/
+史料　https://doi.org/10.1080/14786440009463897
+补充　https://mathshistory.st-andrews.ac.uk/Biographies/Pearson/
+地点　https://www.openstreetmap.org/?mlat=51.524&mlon=-0.134#map=11/51.524/-0.134
+
+04_戈塞特.png　｜　William Sealy Gosset　｜　频率派
+1908 年　爱尔兰 · 都柏林　小样本 t 分布
+在都柏林的吉尼斯啤酒厂，戈塞特常常只能拿到少量样本。他以 Student 为笔名发表论文，研究从小样本估计总体均值时的不确定性，奠定了单样本 t 检验的基础。
+照片摄于 1908 年。
+署名　摄影者不详 · Wujaszek 上传，取自《Annals of Eugenics》讣文
+图源　https://commons.wikimedia.org/wiki/File:William_Sealy_Gosset.jpg
+许可　公有领域　https://creativecommons.org/publicdomain/mark/1.0/
+史料　https://doi.org/10.1093/biomet/6.1.1
+补充　https://mathshistory.st-andrews.ac.uk/Biographies/Gosset/
+地点　https://www.openstreetmap.org/?mlat=53.343&mlon=-6.287#map=11/53.343/-6.287
+
+05_费舍尔.png　｜　Ronald Aylmer Fisher　｜　频率派
+1925 年　英国 · 哈彭登　方差分析
+在哈彭登的洛桑试验站（Rothamsted）研究田间试验时，费舍尔把观测值的总变异分解到不同来源。1925 年，他在《研究工作者的统计方法》中介绍方差分析，让研究者能把处理间差异与随机波动相比较。
+照片摄于 1953 年。此处按方差分析归类。费舍尔的显著性检验与内曼的检验理论有重要区别。
+署名　摄影者不详 · 阿德莱德大学 Barr Smith 图书馆特藏
+图源　https://commons.wikimedia.org/wiki/File:Fisher_1953.jpg
+许可　公有领域　https://creativecommons.org/publicdomain/mark/1.0/
+史料　https://www.rothamsted.ac.uk/news/surprising-birthplace-modern-data-analysis-celebrates-100-years
+补充　https://mathshistory.st-andrews.ac.uk/Biographies/Fisher/
+地点　https://www.openstreetmap.org/?mlat=51.804&mlon=-0.357#map=11/51.804/-0.357
+
+06_内曼.png　｜　Jerzy Neyman　｜　频率派
+1938 年　美国 · 伯克利　伯克利统计实验室
+1938 年，内曼抵达伯克利，随后创办统计实验室。早在 1933 年，他就与埃贡·皮尔逊提出，在限制误报率的前提下，寻找最有把握检出特定差异的检验。
+1969 年摄于伯克利。图源为 MFO 第 3044 号照片。
+署名　Konrad Jacobs, Erlangen · © Mathematisches Forschungsinstitut Oberwolfach (MFO)
+图源　https://commons.wikimedia.org/wiki/File:Jerzy_Neyman2.jpg
+许可　CC BY-SA 2.0 DE　https://creativecommons.org/licenses/by-sa/2.0/de/
+史料　https://statistics.berkeley.edu/about/history
+补充　https://doi.org/10.1098/rsta.1933.0009
+地点　https://www.openstreetmap.org/?mlat=37.872&mlon=-122.26#map=11/37.872/-122.26
+
+07_拉奥.png　｜　C. R. Rao　｜　频率派
+1945 年　印度 · 加尔各答　估计方差下界
+同样大小的样本，能把参数估计得多准？拉奥在 1945 年证明，在一定条件下，无偏估计量的方差存在下界。样本提供的费舍尔信息越多，这个下界就越低。
+2012 年摄于印度统计研究所金奈校区。原作提供多种许可，此处选用 CC BY-SA 4.0。
+署名　Prateek Karandikar
+图源　https://commons.wikimedia.org/wiki/File:Calyampudi_Radhakrishna_Rao_at_ISI_Chennai.JPG
+许可　CC BY-SA 4.0　https://creativecommons.org/licenses/by-sa/4.0/
+史料　https://statprize.org/2023/04/01/eminent-statistician-c-r-rao-awarded-2023-international-prize-in-statistics/
+补充　https://mathshistory.st-andrews.ac.uk/Biographies/Rao/
+地点　https://www.openstreetmap.org/?mlat=22.57&mlon=88.36#map=11/22.57/88.36
+
+08_赤池弘次.png　｜　Hirotugu Akaike　｜　贝叶斯派
+1980 年　日本 · 东京　模型选择 ABIC
+赤池弘次提出赤池贝叶斯信息准则（ABIC），用边际似然和复杂度惩罚来比较模型。例如，分析时间序列时，可借此选择趋势曲线的平滑程度。
+此处按 ABIC 的贡献归类。它有别于赤池信息准则 AIC 和施瓦茨的 BIC。
+署名　The Institute of Statistical Mathematics
+图源　https://commons.wikimedia.org/wiki/File:Akaike.jpg
+许可　CC BY-SA 4.0　https://creativecommons.org/licenses/by-sa/4.0/
+史料　https://doi.org/10.1007/BF02888350
+地点　https://www.openstreetmap.org/?mlat=35.6762&mlon=139.7099#map=11/35.6762/139.7099
+
+09_珀尔.png　｜　Judea Pearl　｜　贝叶斯派
+1985 年　美国 · 洛杉矶　贝叶斯网络
+珀尔在加州大学洛杉矶分校的报告中，用有向无环图表示变量之间的条件依赖关系。他展示了新证据如何沿网络传播，改变对其他变量的概率判断。
+照片摄于 2013 年 NIPS 会议。
+署名　Better Than Bacon
+图源　https://commons.wikimedia.org/wiki/File:Judea_Pearl_at_NIPS_2013_(11781981594).jpg
+许可　CC BY 2.0　https://creativecommons.org/licenses/by/2.0/
+史料　https://ftp.cs.ucla.edu/tech-report/198_-reports/850021.pdf
+地点　https://www.openstreetmap.org/?mlat=34.0689&mlon=-118.4452#map=11/34.0689/-118.4452
+
+10_南希·里德.png　｜　Nancy Reid　｜　频率派
+1987 年　加拿大 · 多伦多　近似条件推断
+估计一种处理的效果时，个体差异的大小也可能未知。里德与戴维·考克斯研究怎样让目标参数和干扰参数在统计上正交，从而减轻后者对推断的影响。
+2018 年摄于伦敦英国皇家学会。按图片说明中英国皇家学会的 CC BY-SA 3.0 授权署名。
+署名　© The Royal Society · 摄影 Debbie Rowe · Commons 上传 Duncan.Hull
+图源　https://commons.wikimedia.org/wiki/File:Nancy_Reid_Royal_Society.jpg
+许可　CC BY-SA 3.0　https://creativecommons.org/licenses/by-sa/3.0/
+史料　https://doi.org/10.1111/j.2517-6161.1987.tb01422.x
+补充　https://ssc.ca/en/awards/2013/nancy-reid-distinguished-service-award-2013
+地点　https://www.openstreetmap.org/?mlat=43.66&mlon=-79.4#map=11/43.66/-79.4
+
+11_斯皮格尔哈尔特.png　｜　David Spiegelhalter　｜　贝叶斯派
+1989 年　英国 · 剑桥　贝叶斯软件 BUGS
+斯皮格尔哈尔特与同事在剑桥启动 BUGS 项目。研究者写出变量之间的概率关系，软件即可用吉布斯抽样等方法近似后验分布，省去为每个模型单独编写抽样程序的工作。
+照片摄于 2020 年。
+署名　© Paul Clarke · www.paulclarke.com
+图源　https://commons.wikimedia.org/wiki/File:Sir_David_Spiegelhalter.jpg
+许可　CC BY-SA 4.0　https://creativecommons.org/licenses/by-sa/4.0/
+史料　https://www.cs.tufts.edu/~nr/cs257/archive/david-spiegelhalter/bugs-critique.pdf
+地点　https://www.openstreetmap.org/?mlat=52.2053&mlon=0.1218#map=11/52.2053/0.1218
+
+12_本杰明尼.png　｜　Yoav Benjamini　｜　频率派
+1995 年　以色列 · 特拉维夫　控制错误发现率
+一次检验上千个基因，每次都可能误报。本杰明尼与霍赫贝格提出 BH 方法，在检验相互独立等条件下，控制所有被判为显著的结果中误报比例的期望值。
+2011 年照片。
+署名　ayeletb
+图源　https://commons.wikimedia.org/wiki/File:Yoav_Benjamini.jpg
+许可　CC BY-SA 1.0　https://creativecommons.org/licenses/by-sa/1.0/
+史料　https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+补充　https://cris.tau.ac.il/en/publications/controlling-the-false-discovery-rate-a-practical-and-powerful-app-2/
+地点　https://www.openstreetmap.org/?mlat=32.11&mlon=34.805#map=11/32.11/34.805
+
+13_安德森.png　｜　Marti J. Anderson　｜　频率派
+2001 年　澳大利亚 · 悉尼　置换多元方差分析
+安德森提出置换多元方差分析（PERMANOVA）。例如，要检验不同生境的物种组成是否有差异，可以先计算样地之间的距离，再按实验设计置换分组，判断观察到的组间差异有多罕见。
+取论文第一署名单位悉尼大学所在地。该文另列奥克兰大学为作者当时的通讯地址。照片为《Rangahau》2018 年版裁剪图。
+署名　Jane Ussher / Massey University Press
+图源　https://commons.wikimedia.org/wiki/File:Marti_Anderson_%E2%80%A2_Jane_Ussher_%E2%80%A2_Rangahau_2018_(cropped).jpg
+许可　CC BY 4.0　https://creativecommons.org/licenses/by/4.0/
+史料　https://doi.org/10.1111/j.1442-9993.2001.01070.pp.x
+地点　https://www.openstreetmap.org/?mlat=-33.887&mlon=151.187#map=11/-33.887/151.187
+
+14_斯皮德.png　｜　Terry Speed　｜　贝叶斯派
+2002 年　澳大利亚 · 墨尔本　经验贝叶斯排序
+在重复次数很少的芯片实验里，哪些基因最值得继续研究？斯皮德与英格丽德·伦斯泰特汇集所有基因的信息，估计每个基因差异表达的对数后验比值，用它给候选基因排序。
+照片摄于 2012 年。论文列有墨尔本和伯克利两个单位。此处按经验贝叶斯方法归类。
+署名　Czesia Markiewicz, Walter and Eliza Hall Institute
+图源　https://commons.wikimedia.org/wiki/File:Terry_Speed_2.jpg
+许可　CC BY 3.0　https://creativecommons.org/licenses/by/3.0/
+史料　https://www3.stat.sinica.edu.tw/statistica/oldpdf/A12n12.pdf
+补充　https://www3.stat.sinica.edu.tw/statistica/j12n1/j12n12/j12n12.htm
+地点　https://www.openstreetmap.org/?mlat=-37.798&mlon=144.956#map=11/-37.798/144.956
+
+15_格尔曼.png　｜　Andrew Gelman　｜　贝叶斯派
+2006 年　美国 · 纽约　分层模型的先验
+比较多个群组时，如果群组很少，先验的选择可能显著影响估计。格尔曼建议用半 t 分布为组间标准差设置弱信息先验，让模型容纳较大的组间差异。
+照片摄于 2012 年。
+署名　Schutz
+图源　https://commons.wikimedia.org/wiki/File:Andrew_Gelman_2012.jpg
+许可　CC BY-SA 4.0　https://creativecommons.org/licenses/by-sa/4.0/
+史料　https://stat.columbia.edu/~gelman/research/published/taumain.pdf
+地点　https://www.openstreetmap.org/?mlat=40.8075&mlon=-73.9626#map=11/40.8075/-73.9626

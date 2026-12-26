@@ -1,0 +1,74 @@
+.statistics-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--academic-rule);
+  font-size: .95rem;
+}
+.statistics-nav a { padding-block: .3rem; }
+.statistics-home {
+  margin-right: auto;
+  color: var(--academic-ink);
+  font: 600 clamp(1.35rem, 3.5vw, 1.75rem)/1.3 var(--academic-display-font);
+}
+.statistics-nav a[aria-current] { color: var(--academic-ink); }
+.statistics-nav a[aria-current]:not(.statistics-home) {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+.statistics-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 2rem 0;
+}
+.statistics-directory section { display: flex; flex-direction: column; }
+.statistics-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1600 / 910;
+  margin-bottom: 1.3rem;
+}
+.statistics-cover > img { width: 100%; height: auto; border-radius: .3rem; }
+.statistics-cover .game-deck { width: 66%; margin: 0; }
+.statistics-meta, .statistics-credit {
+  color: var(--academic-muted);
+  font-size: .875rem;
+}
+.statistics-meta { margin-bottom: .45rem; }
+.statistics-directory h2 {
+  margin: 0 0 .7rem;
+  padding: 0;
+  border: 0;
+  font: 600 clamp(1.4rem, 3vw, 1.65rem)/1.3 var(--academic-display-font);
+}
+.statistics-directory h2 a { color: var(--academic-ink); }
+.statistics-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 1.1rem;
+  margin-top: auto;
+  padding-top: .55rem;
+  font-size: .9rem;
+}
+.statistics-actions a { padding-block: .5rem; }
+.statistics-actions a:first-child { font-weight: 600; font-size: 1rem; }
+.statistics-actions small { color: var(--academic-muted); font-size: .8rem; }
+.statistics-credit {
+  border-top: 1px solid var(--academic-rule);
+  padding-top: 1rem;
+  font-size: .8rem;
+  text-wrap: balance;
+}
+.statistics-credit a { white-space: nowrap; }
+@media (max-width: 680px) {
+  .statistics-directory { grid-template-columns: 1fr; margin: 1.4rem 0; }
+  .statistics-directory section + section {
+    border-top: 1px solid var(--academic-rule);
+    padding-top: 1.8rem;
+  }
+  .statistics-nav + .game-feature { padding-top: 1.4rem; }
+  .statistics-home:lang(en) { font-size: clamp(1rem, 4.6vw, 1.35rem); }
+}
