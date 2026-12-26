@@ -1,0 +1,83 @@
+.visitors {
+  margin-top: clamp(2rem, 5vw, 3.3rem);
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--academic-rule);
+}
+.visitors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.visitors-header h2 {
+  font: 600 clamp(1.2rem, 3vw, 1.55rem)/1.35 var(--academic-display-font);
+  margin: 0;
+}
+.visitors select {
+  max-width: 49%;
+  width: 12rem;
+  border: 1px solid var(--academic-rule);
+  border-radius: 4px;
+  padding: .45rem;
+  background-color: var(--academic-paper);
+  color: var(--academic-accent);
+  font: inherit;
+  font-size: .9rem;
+}
+.visitors-summary {
+  color: var(--academic-muted);
+  margin: .55rem 0;
+  font-size: .94rem;
+}
+.visitors-chart { position: relative; margin: 1rem auto; }
+.visitors-chart svg { display: block; width: 100%; height: auto; }
+.visitors-land {
+  fill: none;
+  stroke: #adbfbd;
+  stroke-linecap: round;
+  stroke-width: 3.65;
+}
+.visitors-land .selected { stroke: var(--academic-accent); }
+.visitors-bubbles { fill: #027b73; fill-opacity: .73; stroke: #faf9f6; stroke-width: 1.5; }
+.visitors-focus { stroke: #fff; stroke-width: 2.5; fill: #223c4a; pointer-events: none; }
+.visitors-label {
+  position: absolute;
+  width: max-content;
+  max-width: 90%;
+  border-radius: .25rem;
+  padding: .32rem .72rem;
+  font-size: .85rem;
+  color: #fff;
+  background: #233f4c;
+  pointer-events: none;
+  line-height: 1.5;
+}
+.visitors summary { color: var(--academic-accent); cursor: pointer; }
+.visitors ol {
+  margin: .8rem 0;
+  list-style: none;
+  display: grid;
+  column-gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.visitors li { border-top: 1px solid var(--academic-rule); }
+.visitors li button {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .45rem 0;
+  cursor: pointer;
+  width: 100%;
+  color: var(--academic-accent);
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+}
+.visitors button:hover { text-decoration: underline; }
+.visitors-note { color: var(--academic-muted); font-size: .82rem; margin: .7rem 0 0; }
+.visitors [hidden] { display: none; }
+@media (max-width: 360px) {
+  .visitors-header:lang(en) { flex-direction: column; align-items: stretch; }
+  .visitors-header:lang(en) select { max-width: 100%; width: 100%; }
+}

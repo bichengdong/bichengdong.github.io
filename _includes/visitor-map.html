@@ -1,0 +1,29 @@
+{% assign visitors_path = '/assets/visitors/' | relative_url %}
+{% assign release = site.time | date: '%s' %}
+<link rel="stylesheet" href="{{ visitors_path }}map.css?v={{ release }}">
+<section class="visitors" id="visitors" aria-labelledby="visitor-heading" data-source="{{ visitors_path }}" data-version="{{ release }}" lang="{{ page.lang }}">
+  <div class="visitors-header">
+    {% if page.lang == 'en' %}
+    <h2 id="visitor-heading">Visitor origins</h2>
+    <select aria-label="Find a country or region" disabled><option value="">Select region</option></select>
+    {% else %}
+    <h2 id="visitor-heading">访客来源</h2>
+    <select aria-label="查找国家或地区" disabled><option value="">选择国家或地区</option></select>
+    {% endif %}
+  </div>
+  <p class="visitors-summary" aria-live="polite"></p>
+  <div class="visitors-chart" hidden>
+    <svg viewBox="0 0 1000 450" aria-hidden="true" focusable="false">
+      <g class="visitors-land"></g>
+      <g class="visitors-bubbles"></g>
+      <circle class="visitors-focus" cx="-30" cy="-30" r="9"></circle>
+    </svg>
+    <output class="visitors-label" hidden></output>
+  </div>
+  <details hidden>
+    <summary>{% if page.lang == 'en' %}Visits by country or region{% else %}各国家和地区的访问次数{% endif %}</summary>
+    <ol></ol>
+  </details>
+  <p class="visitors-note">{% if page.lang == 'en' %}This map uses aggregate counts only. Automatic tracking is off.{% else %}本图仅展示汇总数据，网站未启用自动访问统计。{% endif %}</p>
+</section>
+<script defer src="{{ visitors_path }}map.js?v={{ release }}"></script>

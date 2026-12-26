@@ -8,10 +8,16 @@ bichengdong.github.io/
 ├── cv.md                    # 中文简历
 ├── publications.md          # 中文论文
 ├── teaching.md              # 中文教学
+├── statistics.md            # 统计宇宙
+├── statistics/map/          # 统计学派世界地图
+├── games.md                 # 游戏栏目
+├── games/biostatistics/     # 生物统计奇妙对决
 ├── en/                      # 英文页面
 │   ├── index.md
 │   ├── cv.md
 │   ├── publications.md
+│   ├── statistics.md
+│   ├── games.md
 │   └── teaching.md
 ├── photo.jpg                # 中英文首页的圆形照片
 ├── assets/images/           # 图片资源
@@ -96,6 +102,26 @@ permalink: /en/cv/  # 英文页面需要设置永久链接
 : **青年编委**<br><i>期刊名</i>
 ```
 
+### 6. 更新统计宇宙
+
+中英文入口分别为 `/statistics/` 和 `/en/statistics/`。入口文案在两份 `statistics.md` 中，栏目导航在 `_layouts/statistics.html` 中。互动地图与游戏保留各自的独立页面。更换地图时，同步更新 `assets/statistics/` 下的预览图、资料与肖像授权清单、课堂包。课堂包包含可离线打开的完整 HTML、高清海报和署名文件。
+
+### 7. 更新首页访客来源
+
+中英文首页共用 `assets/visitors/counts.json`。地图只读取本站静态文件，没有自动采集功能。统计单位为访问次数，无法据此计算独立访客数。没有汇总数据时，页面显示“暂无访客来源数据”。
+
+1. 将已有的地区汇总表放在 `_local/visits.csv`。使用 UTF-8 编码，首行为 `country_code,visits`，每行填一个国家或地区的两位 ISO 代码和正整数访问次数。只使用可以公开的汇总数据，不要放入 IP、姓名、时间戳或逐条访问记录。
+2. 在仓库根目录运行下列命令。需要标明统计时段时，追加 `--start YYYY-MM-DD --end YYYY-MM-DD`，将日期替换成实际的起止日期。
+
+```powershell
+python scripts/import_visitor_counts.py _local/visits.csv
+git diff -- assets/visitors/counts.json
+```
+
+3. 检查总数和时段，确认后提交并推送 `assets/visitors/counts.json`。每次导入会合并 CSV 中的重复地区并替换整份旧数据。源 CSV 留在本机。
+
+底图使用 Natural Earth 低分辨率陆地数据和 Equal Earth 投影。地区名称来自 Babel 的 CLDR 数据。小岛等地区的示意点参考 IANA 时区表。地图点阵表示陆地，气泡表示地区访问量，位置只代表国家或地区。
+
 ---
 
 ## 提交更改
@@ -138,6 +164,8 @@ bundle exec jekyll serve
 | cv.md           | en/cv.md           | 简历  |
 | publications.md | en/publications.md | 论文  |
 | teaching.md     | en/teaching.md     | 教学  |
+| statistics.md   | en/statistics.md   | 统计宇宙 |
+| games.md        | en/games.md        | 游戏  |
 
 ---
 
@@ -147,4 +175,4 @@ bundle exec jekyll serve
 
 ---
 
-*最后更新：2025年*
+*最后更新于 2026 年 12 月*
