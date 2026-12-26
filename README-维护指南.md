@@ -106,32 +106,6 @@ permalink: /en/cv/  # 英文页面需要设置永久链接
 
 中英文入口分别为 `/statistics/` 和 `/en/statistics/`。入口文案在两份 `statistics.md` 中，栏目导航在 `_layouts/statistics.html` 中。互动地图与游戏保留各自的独立页面。更换地图时，同步更新 `assets/statistics/` 下的预览图、资料与肖像授权清单、课堂包。课堂包包含可离线打开的完整 HTML、高清海报和署名文件。
 
-### 7. 更新首页访客来源
-
-中英文首页共用一张平面地图。`_config.yml` 中的 `mapmyvisitors_key` 留空时只加载本站文件。没有汇总数据时可以点选国家或地区，地图不会显示虚构的访问记录。
-
-**启用 MapMyVisitors**
-
-在 [创建页面](https://mapmyvisitors.com/add) 填入 `https://bichengdong.github.io/`，验证账号并选 Map Counter。将该站点公开嵌入代码中 `map.js?d=` 后、下一个 `&` 前的值填入 `mapmyvisitors_key`，重新发布。不要写入账号、密码或演示站的代码。清空该值并重新发布即可关闭。
-
-访客点击同意后，本站才会在独立的 iframe 中加载 MapMyVisitors 并记录这次访问。只有加载了组件的访问才会纳入统计。未点击或加载失败时，首页保留本地地图。上线后可从中英文首页各试一次，并在服务后台核对域名和记录。参阅 [MapMyVisitors 隐私政策](https://mapmyvisitors.com/b/policy)。
-
-**手动导入汇总数据**
-
-本地地图读取 `assets/visitors/counts.json`，使用独立的地区汇总数据，与 MapMyVisitors 的数据分开。统计单位为访问次数，无法据此计算独立访客数。
-
-1. 将已有的地区汇总表放在 `_local/visits.csv`。使用 UTF-8 编码，首行为 `country_code,visits`，每行填一个国家或地区的两位 ISO 代码和正整数访问次数。只使用可以公开的汇总数据，不要放入 IP、姓名、时间戳或逐条访问记录。
-2. 在仓库根目录运行下列命令。需要标明统计时段时，追加 `--start YYYY-MM-DD --end YYYY-MM-DD`，将日期替换成实际的起止日期。
-
-```powershell
-python scripts/import_visitor_counts.py _local/visits.csv
-git diff -- assets/visitors/counts.json
-```
-
-3. 检查总数和时段，确认后提交并推送 `assets/visitors/counts.json`。每次导入会合并 CSV 中的重复地区并替换整份旧数据。源 CSV 留在本机。
-
-底图使用 Natural Earth 低分辨率陆地数据和 Equal Earth 投影。地区名称来自 Babel 的 CLDR 数据。小岛等地区的示意点参考 IANA 时区表。蓝灰色轮廓表示陆地，气泡表示地区访问量，橙色标记指示选中的地区。
-
 ---
 
 ## 提交更改
