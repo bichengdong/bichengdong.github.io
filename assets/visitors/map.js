@@ -26,24 +26,21 @@
       summary.textContent = period + (en
         ? `${format.format(total)} visits · ${sorted.length} countries and regions`
         : `${format.format(total)} 次访问 · ${sorted.length} 个国家和地区`);
-    } else {
-      summary.textContent = en ? 'No visitor data available yet.' : '暂无访客来源数据。';
+    } else if (!find('.visitors-consent')) {
+      summary.textContent = en ? 'Visitor tracking is off. Select a country or region to explore the map.'
+                               : '尚未开启访客统计。可在地图上点选国家或地区。';
     }
 
-    // Equal Earth projection. Each cell in the 200 × 90 grid represents land, not a visit.
-    const cells = [];
     const paths = {};
     const make = tag => document.createElementNS(svg.namespaceURI, tag);
     const land = find('.visitors-land');
     for (const code of Object.keys(regions).sort((a, b) => name(a).localeCompare(name(b), root.lang))) {
       select.add(new Option(name(code), code));
-      const dots = regions[code][4];
-      if (!dots.length) continue;
+      const outline = regions[code][4];
+      if (!outline) continue;
       const path = make('path');
-      path.setAttribute('d', dots.map(i => {
-        cells[i] = code;
-        return `M${i % 200 * 5 + 2.5} ${Math.floor(i / 200) * 5 + 2.5}h.01`;
-      }).join(''));
+      path.setAttribute('d', outline);
+      path.dataset.code = code;
       land.append(path);
       paths[code] = path;
     }
@@ -102,18 +99,11 @@
       select.value = code;
       show(code);
     }
-    function hit(event) {
-      if (event.target.dataset.code) return event.target.dataset.code;
-      const bounds = svg.getBoundingClientRect();
-      const col = Math.floor((event.clientX - bounds.left) / bounds.width * 200);
-      const row = Math.floor((event.clientY - bounds.top) / bounds.height * 90);
-      return cells[row * 200 + col] || '';
-    }
+    const hit = event => event.target.dataset.code || '';
     select.onchange = () => show(select.value);
     svg.onpointermove = event => {
       if (event.pointerType !== 'mouse') return;
       const code = hit(event);
-      svg.style.cursor = code ? 'pointer' : '';
       if (active !== (code || select.value)) show(code || select.value);
     };
     svg.onpointerleave = () => show(select.value);

@@ -10,6 +10,9 @@ twitter_username:
 github_username: bichengdong
 permalink: /:title/
 
+# Public d parameter from this site's MapMyVisitors map.js. Leave blank for a local map.
+mapmyvisitors_key: ""
+
 # Build settings
 markdown: kramdown
 theme: minima

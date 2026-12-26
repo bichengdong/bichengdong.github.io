@@ -4,26 +4,42 @@
 <section class="visitors" id="visitors" aria-labelledby="visitor-heading" data-source="{{ visitors_path }}" data-version="{{ release }}" lang="{{ page.lang }}">
   <div class="visitors-header">
     {% if page.lang == 'en' %}
-    <h2 id="visitor-heading">Visitor origins</h2>
+    <h2 id="visitor-heading">Visitor map</h2>
     <select aria-label="Find a country or region" disabled><option value="">Select region</option></select>
     {% else %}
-    <h2 id="visitor-heading">访客来源</h2>
+    <h2 id="visitor-heading">访客足迹</h2>
     <select aria-label="查找国家或地区" disabled><option value="">选择国家或地区</option></select>
     {% endif %}
   </div>
-  <p class="visitors-summary" aria-live="polite"></p>
-  <div class="visitors-chart" hidden>
-    <svg viewBox="0 0 1000 450" aria-hidden="true" focusable="false">
-      <g class="visitors-land"></g>
-      <g class="visitors-bubbles"></g>
-      <circle class="visitors-focus" cx="-30" cy="-30" r="9"></circle>
-    </svg>
-    <output class="visitors-label" hidden></output>
+  {% if site.mapmyvisitors_key and site.mapmyvisitors_key != '' %}
+  <div class="visitors-consent">
+    {% if page.lang == 'en' %}
+    <p>Loading the live map lets <a href="https://mapmyvisitors.com/b/policy" rel="noopener noreferrer" target="_blank">MapMyVisitors</a> record your IP address, browser, page and visit time. The public map shows approximate locations.</p>
+    <button type="button" data-frame="{{ visitors_path }}frame.html?v={{ release }}">Allow and load live map</button>
+    {% else %}
+    <p>加载后，<a href="https://mapmyvisitors.com/b/policy" rel="noopener noreferrer" target="_blank">MapMyVisitors</a> 会记录你的 IP 地址、浏览器、访问页面和时间。地图公开显示估算的地区。</p>
+    <button type="button" data-frame="{{ visitors_path }}frame.html?v={{ release }}">同意并加载实时地图</button>
+    {% endif %}
   </div>
-  <details hidden>
-    <summary>{% if page.lang == 'en' %}Visits by country or region{% else %}各国家和地区的访问次数{% endif %}</summary>
-    <ol></ol>
-  </details>
-  <p class="visitors-note">{% if page.lang == 'en' %}This map uses aggregate counts only. Automatic tracking is off.{% else %}本图仅展示汇总数据，网站未启用自动访问统计。{% endif %}</p>
+  <p class="visitors-status" role="status"></p>
+  <script defer src="{{ visitors_path }}live.js?v={{ release }}"></script>
+  {% endif %}
+  <div class="visitors-local">
+    <p class="visitors-summary" aria-live="polite"></p>
+    <div class="visitors-chart" hidden>
+      <svg viewBox="0 0 1000 450" aria-hidden="true" focusable="false">
+        <g class="visitors-land">
+          <path d="M551.8 98.9l-2.3 1.2-1.4-2.3 .3-.7 1.2-1.4 2.5 1.8Z"></path>
+        </g>
+        <g class="visitors-bubbles"></g>
+        <circle class="visitors-focus" cx="-30" cy="-30" r="9"></circle>
+      </svg>
+      <output class="visitors-label" hidden></output>
+    </div>
+    <details hidden>
+      <summary>{% if page.lang == 'en' %}Visits by country or region{% else %}各国家和地区的访问次数{% endif %}</summary>
+      <ol></ol>
+    </details>
+  </div>
 </section>
 <script defer src="{{ visitors_path }}map.js?v={{ release }}"></script>

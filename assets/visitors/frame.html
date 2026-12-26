@@ -1,0 +1,39 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="origin">
+  <title>MapMyVisitors</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; text-align: center; background: #faf9f6; }
+    #mapmyvisitors-widget { display: block; margin: auto; }
+  </style>
+</head>
+<body>
+{% if site.mapmyvisitors_key and site.mapmyvisitors_key != '' %}
+<script>
+  // Only a consented embed on this site should start the counter.
+  if (parent !== window && document.referrer === location.origin + '/') {
+    const observer = new MutationObserver(() => {
+      const map = document.querySelector('#mapmyvisitors-widget');
+      if (!map?.querySelector('svg') || !/\d/.test(map.textContent)) return;
+      observer.disconnect();
+      parent.postMessage('visitors:ready', location.origin);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    const widget = document.createElement('script');
+    widget.id = 'mapmyvisitors';
+    widget.src = 'https://mapmyvisitors.com/map.js?d={{ site.mapmyvisitors_key | cgi_escape }}&cl=aec4c7&w=a&co=faf9f6&cmo=176875&cmn=d46638&ct=364b53';
+    widget.onerror = () => parent.postMessage('visitors:error', location.origin);
+    document.body.append(widget);
+  }
+</script>
+{% endif %}
+</body>
+</html>
