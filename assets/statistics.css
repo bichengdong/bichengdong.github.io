@@ -55,7 +55,6 @@
 }
 .statistics-actions a { padding-block: .5rem; }
 .statistics-actions a:first-child { font-weight: 600; font-size: 1rem; }
-.statistics-actions small { color: var(--academic-muted); font-size: .8rem; }
 .statistics-credit {
   border-top: 1px solid var(--academic-rule);
   padding-top: 1rem;

@@ -8,7 +8,6 @@ map_title: 统计学派世界地图
 map_meta: 1763–2006 年 · 15 位统计学家
 map_intro: 从伦敦的贝叶斯遗稿到纽约的分层模型，沿时间轴探访统计学家。用同一组种子发芽数据，对照频率派和贝叶斯派如何解释不确定性。
 map_action: 打开互动地图
-map_download: 下载课堂包
 map_credits: 资料与肖像授权
 game_title: 生物统计奇妙对决
 game_meta: 12 张方法牌 · 12 道情境题
