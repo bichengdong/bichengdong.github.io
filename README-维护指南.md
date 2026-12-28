@@ -104,7 +104,7 @@ permalink: /en/cv/  # 英文页面需要设置永久链接
 
 ### 6. 更新统计宇宙
 
-中英文入口分别为 `/statistics/` 和 `/en/statistics/`。入口文案在两份 `statistics.md` 中，栏目导航在 `_layouts/statistics.html` 中。互动地图与游戏保留各自的独立页面。更换地图时，同步更新 `assets/statistics/` 下的预览图、资料与肖像授权清单、课堂包。课堂包包含可离线打开的完整 HTML、高清海报和署名文件。
+中英文入口分别为 `/statistics/` 和 `/en/statistics/`。入口文案在两份 `statistics.md` 中，栏目导航在 `_layouts/statistics.html` 中。互动地图与游戏保留各自的独立页面。当前地图包含 20 位统计学家，可切换至 10 位经典人物。更新 `statistics/map/` 时，请同步更新 `assets/statistics/` 下的预览图和资料与肖像授权清单，并检查手机横竖屏的头像和连线。网页不提供课堂包下载入口。
 
 ---
 

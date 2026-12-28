@@ -6,8 +6,8 @@ permalink: /en/statistics/
 lang: en
 description: Explore the history of frequentist and Bayesian inference, then practice choosing statistical methods in a biostatistics card game.
 map_title: Atlas of Statistical Schools
-map_meta: 1763–2006 · 15 statisticians · In Chinese
-map_intro: Follow the timeline from London to New York. Compare how frequentists and Bayesians describe uncertainty using the same seed germination data.
+map_meta: 1763–2026 · 20 statisticians · In Chinese
+map_intro: Follow the timeline from Bayes’s manuscript in London to local feature selection at Stanford. Explore both schools of thought or focus on 10 classic contributions to statistical inference.
 map_action: Explore the map
 map_credits: Sources and portrait credits
 game_title: Biostatistics Showdown
